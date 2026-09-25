@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Weather.com Dark
 @namespace      github.com/RezaRahemtola/userstyles
-@version        1.0.28
+@version        1.0.29
 @description    A clean dark theme for weather.com: forecasts, charts, tables and menus go dark while radar maps, weather icons, alerts and temperature colors stay intact.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/RezaRahemtola/userstyles
@@ -567,18 +567,35 @@
     --tw-gradient-from: var(--wx-base) !important;
     --tw-gradient-via: var(--wx-base) !important;
   }
+  /* the forecast subnav's fades sit on its surface-toned pill, not on the page base. */
+  [data-testid="subnavigation"] > [class*="pointer-events-none"][class*="from-white"] {
+    --color-white: var(--wx-surface) !important;
+    --tw-gradient-from: var(--wx-surface) !important;
+    --tw-gradient-via: var(--wx-surface) !important;
+  }
   /* the chart tab strip's fades are literal `linear-gradient(to right/left, #fff 36px,
-     transparent)`, so the image is overridden too. An edge fade is anchored to ONE side;
+     transparent)`, so the image is overridden too, in the card surface tone the strip sits
+     on. An edge fade is anchored to ONE side;
      an overlay anchored on BOTH is a full-width layer -- the radar map's control layer is
      `inset-y-0 left-0 right-0` at rest and `left-[370px]` with the Map Menu open, ships no
      background, and must never take this image or the basemap is veiled. The exclusion is
      the OTHER side's PREFIX (`left-`/`right-`), not `left-0`, so the open-menu variant
      stays excluded. */
   [class*="pointer-events-none"][class*="absolute"][class*="inset-y-0"][class*="left-0"]:not([class*="right-"]) {
-    background-image: linear-gradient(to right, var(--wx-base) 36px, rgba(20, 24, 29, 0) 100%) !important;
+    background-image: linear-gradient(to right, var(--wx-surface) 36px, rgba(28, 33, 40, 0) 100%) !important;
   }
   [class*="pointer-events-none"][class*="absolute"][class*="inset-y-0"][class*="right-0"]:not([class*="left-"]) {
-    background-image: linear-gradient(to left, var(--wx-base) 36px, rgba(20, 24, 29, 0) 100%) !important;
+    background-image: linear-gradient(to left, var(--wx-surface) 36px, rgba(28, 33, 40, 0) 100%) !important;
+  }
+  /* below md the strip is `-mx-4`, so each fade's outer 16px hangs off the card onto the
+     page base. */
+  @media (max-width: 767px) {
+    [class*="pointer-events-none"][class*="absolute"][class*="inset-y-0"][class*="left-0"]:not([class*="right-"]) {
+      background-image: linear-gradient(to right, var(--wx-base) 16px, var(--wx-surface) 16px, var(--wx-surface) 36px, rgba(28, 33, 40, 0) 100%) !important;
+    }
+    [class*="pointer-events-none"][class*="absolute"][class*="inset-y-0"][class*="right-0"]:not([class*="left-"]) {
+      background-image: linear-gradient(to left, var(--wx-base) 16px, var(--wx-surface) 16px, var(--wx-surface) 36px, rgba(28, 33, 40, 0) 100%) !important;
+    }
   }
   /* this button's own background IS the fade, so it resolves to the card surface. The
      site writes it !important from a `[dir="ltr"] .class` rule, so the override needs a
@@ -752,6 +769,12 @@
     background-color: var(--wx-text) !important;
     color: var(--wx-chrome) !important;
     -webkit-text-fill-color: var(--wx-chrome) !important;
+  }
+  /* each option nests its hover tooltip (a dark `bg-gray-900` bubble), which inherits the
+     checked pill's dark text-fill. */
+  [role="radio"][aria-checked="true"][class~="bg-gray-900"] > span {
+    color: var(--wx-text) !important;
+    -webkit-text-fill-color: var(--wx-text) !important;
   }
   /* `md:hidden`, i.e. below 768px only. `data-[state=inactive]:bg-gray-100` is a class
      token no plain `.bg-gray-*` selector matches, and it is in the list in BOTH states, so

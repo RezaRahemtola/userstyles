@@ -334,8 +334,12 @@
   /* One card build draws the end-cap as an EMPTY div filled from that same inline colour through
      `currentColor`, and the div-neutraliser wipes it, leaving the pill a flat rectangle. The cap
      rules above have already moved the colour to the pill's tone, so `currentColor` is the right
-     fill. The card scope and `:empty` keep this off any text-bearing div with an inline colour. */
+     fill. The card scope and `:empty` keep this off any text-bearing div with an inline colour. The
+     home feed's cards carry neither card marker; there the ribbon's own `corner_start-`/`corner_end-`
+     modifiers are the hook. */
   [data-marker="item"] div[style^="color:"]:empty,
+  div[class*="corner_start-"][style^="color:"]:empty,
+  div[class*="corner_end-"][style^="color:"]:empty,
   [data-marker^="iva-item"] div[style^="color:"]:empty,
   [data-marker="docking-badge-bar"] div[style^="color:"]:empty {
     background-color: currentColor !important;
@@ -656,6 +660,14 @@
   [data-marker$="-delivery-button"] * {
     color: #fff !important;
   }
+  /* The car catalog's new-car lead-gen CTA ("Свяжитесь со мной") is the same solid purple, class-driven. */
+  [data-marker="new-cars-leadgen-form/recall-button"] {
+    background-color: #7d5bc4 !important;
+  }
+  [data-marker="new-cars-leadgen-form/recall-button"],
+  [data-marker="new-cars-leadgen-form/recall-button"] * {
+    color: #fff !important;
+  }
 
   /* Segmented filter controls: the SELECTED option */
   /* The search filters are radio groups whose pill is a SPAN next to a visually-hidden checked
@@ -732,7 +744,10 @@
   [data-marker="multi-items"] label > span[class*="_8c38d256c84191e7"] * {
     color: var(--av-text-muted) !important;
   }
-  [data-marker="multi-items"] label input:checked + span {
+  /* The chip group carries `role="group"`, so the (0,3,3) segmented-tab surface rule above reaches
+     these chips too; the `[type="radio"]` arm ties it and wins on source order. */
+  [data-marker="multi-items"] label input:checked + span,
+  [data-marker="multi-items"] label > input[type="radio"]:checked + span {
     background-color: var(--av-accent) !important;
     border-color: var(--av-accent) !important;
   }
@@ -782,6 +797,26 @@
   [data-marker="model-card/ui-button"],
   [data-marker="model-card/ui-button"] * {
     color: #0b1620 !important;
+  }
+  /* The car catalog's section tabs are natively bare `role="tab"` buttons marking the selected one by
+     ink alone (black vs `#757575`), each label an `<a>` the blanket link accent would blue alike. */
+  [data-marker^="model-tab/tab("] {
+    background-color: transparent !important;
+  }
+  [data-marker^="model-tab/tab("] a {
+    color: var(--av-text-muted) !important;
+  }
+  [data-marker^="model-tab/tab("][aria-selected="true"] a {
+    color: var(--av-text) !important;
+  }
+  /* Its dealer carousel tiles are `#f2f1f0` anchors outside the div-neutraliser, labelled in body
+     black, not link blue. */
+  [data-marker="auto-dealers/carousel"] a {
+    background-color: var(--av-surface) !important;
+  }
+  [data-marker="auto-dealers/carousel"] a,
+  [data-marker="auto-dealers/carousel"] a * {
+    color: var(--av-text) !important;
   }
 
   /* Item-page colour-variant swatches (inline-rgb solids) */
@@ -1086,6 +1121,16 @@
   [data-marker$="/filters_icon"] svg path {
     fill: var(--av-text) !important;
   }
+  /* A category hub's vertical name beside the logo ("Недвижимость") is an `<img>` of a single-colour
+     black SVG wordmark, out of reach of `fill`; flipping its lightness cannot shift a hue. */
+  [data-marker="search-form/logo/postfix"] img {
+    filter: invert(1);
+  }
+  /* The card's "Цена снижена" marker beside the price is a popup-trigger `<svg>` whose disc path has
+     a hard `fill="black"` attribute, the arrow cut out of it. */
+  svg[aria-haspopup] path[fill="black"] {
+    fill: var(--av-text) !important;
+  }
 
   /* "Спросите у продавца" draws its field box on the wrapping `<label>` (natively `#f2f1f0`) under
      pure hashes and leaves the `<textarea>` transparent; the neutraliser wipes the label while the
@@ -1352,6 +1397,12 @@
     background-color: var(--av-surface) !important;
     border-color: var(--av-surface) !important;
   }
+  /* The bare-name build's anchor is a 9px `point-<hash>` DOT above the popup, natively an ink-black
+     disc in a page-white ring; the dark counterpart is a light disc in a page-dark ring. */
+  div[class*="point_preset_"] {
+    background-color: var(--av-text-soft) !important;
+    border-color: var(--av-header) !important;
+  }
   /* The photo lightbox's backdrop lives on two hashed, marker-less DIVs whose only ancestor hook is
      the unnamed portal node. A parent-selector rule would reach it but is stripped from the
      userstyles.org build, so the scrim is a fixed `::before` on the one marker'd descendant:
@@ -1373,10 +1424,14 @@
   [data-marker="item-view/main-gallery"] > div {
     background-color: var(--av-bg) !important;
   }
-  /* The sheet's header carries the purple delivery CTAs, which the gallery's (0,1,1) transparent
-     button arm would strip, and a close cross hard-filled `black` on the SVG and its path. */
+  /* The sheet's header carries the purple delivery CTAs and the green call CTA, which the gallery's
+     (0,1,1) transparent button arm would strip, and a close cross hard-filled `black` on the SVG and
+     its path. */
   [data-marker="item-view/main-gallery"] [data-marker^="delivery-item-button"] {
     background-color: #7d5bc4 !important;
+  }
+  [data-marker="item-view/main-gallery"] [data-marker^="item-phone-button"] {
+    background-color: #198049 !important;
   }
   [data-marker="item-view/main-gallery"] > div button svg[fill="black"],
   [data-marker="item-view/main-gallery"] > div button svg path[fill="black"] {
@@ -1388,6 +1443,7 @@
      pill behind each one for legibility (values from the site's own stylesheet). Keep the labels
      white. */
   [class*="styles-galleryBadge"],
+  [class*="galleryBadge-"],
   [class*="photo-slider-item-more"],
   [class*="badge-reserved"],
   [class*="badge-viewed"] {
@@ -1402,6 +1458,7 @@
   [class*="photo-slider-item-more"],
   [class*="photo-slider-item-more"] *,
   [class*="photo-slider-counter"],
+  [class*="galleryBadge-"] *,
   [class*="badge-reserved"], [class*="badge-reserved"] *,
   [class*="badge-viewed"], [class*="badge-viewed"] * {
     color: #fff !important;
@@ -1621,12 +1678,20 @@
      reaches it by structure: it is the only `div::before` inside a card that paints a background
      (the other pseudos are `::after` photo veils). The card's own `::before` has `content: none` at
      rest and never masks this one. */
-  [class*="iva-item-redesign"]:hover::before,
-  [class*="iva-item-redesign"]:hover [class*="iva-item-actions"]::before,
+  /* The action-slot halo is natively the card's own paper, invisible at rest and on hover alike; it
+     takes the canvas at rest and the hover panel's tone under a hovered card, or it prints a slab
+     around the CTAs of every resting card. */
   [class*="iva-item-actions"]::before,
   [class*="actionsRedesign"]::before,
-  [data-marker="item"]::before,
   [data-marker="item"] div::before {
+    background-color: var(--av-bg) !important;
+    box-shadow: none !important;
+  }
+  [class*="iva-item-redesign"]:hover::before,
+  [class*="iva-item-redesign"]:hover [class*="iva-item-actions"]::before,
+  [data-marker="item"]:hover [class*="actionsRedesign"]::before,
+  [data-marker="item"]::before,
+  [data-marker="item"]:hover div::before {
     background-color: var(--av-surface) !important;
     box-shadow: none !important;
   }
@@ -1717,6 +1782,20 @@
     border-color: #2f4a63 !important;
   }
 
+  /* The vacancies hub's "Подработка с быстрой оплатой" shift tiles are `#f2f1f0` cards whose fill sits
+     on the marker'd root DIV. Their CTA is the bare-name DS Button's near-black primary as an ANCHOR,
+     which the `button`-scoped primary arm never reaches; the marker keys the accent. */
+  [data-marker^="itemsCarousel/gigTile("] {
+    background-color: var(--av-surface) !important;
+  }
+  a[data-marker="itemsCarousel/gigTile/actionButton"] {
+    background-color: var(--av-accent) !important;
+  }
+  a[data-marker="itemsCarousel/gigTile/actionButton"],
+  a[data-marker="itemsCarousel/gigTile/actionButton"] * {
+    color: #0b1620 !important;
+  }
+
   /* The stories-rail scroll arrow is an empty DIV whose glyph is a background-IMAGE (a single
      `stroke="black"` path), which the neutraliser does not clear and no `color`/`fill` rule can reach.
      The asset is monochrome, so inverting its lightness cannot distort a hue. */
@@ -1760,6 +1839,14 @@
      match nothing. */
   [class*="highlightRedesign"],
   [class*="highlightRedesign"] * {
+    color: #0b1620 !important;
+    -webkit-text-fill-color: #0b1620 !important;
+  }
+  /* The pure-hash build (car catalog) names the state only by a hash on the price's grandparent,
+     whose SECOND child is the empty swash div; the parent-selector arm is the rotation-proof one,
+     the hash arm the only one the userstyles.org build keeps. */
+  [class*="_4bb38e7a1358b669"] [data-marker="item-price"],
+  [class*="_4bb38e7a1358b669"] [data-marker="item-price"] * {
     color: #0b1620 !important;
     -webkit-text-fill-color: #0b1620 !important;
   }

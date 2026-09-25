@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           ESPN Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.30
+@version        1.0.31
 @description    Dark theme for ESPN and its international editions: dark homepage, sport sections, scores, gamecasts and stories, with team and score colors preserved.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -159,7 +159,8 @@
   /* Card footer actions ("Full Roster", "See All", "Full Standings") and the ticket-price line
      are plain leaf .AnchorLinks in ESPN's link blue; .Button variants keep their own ink. */
   .Card__Footer .AnchorLink:not(.Button), a.powered-by__ticketsAvailable,
-  .powered-by__details--buy .AnchorLink { color: #5fb0e6 !important; }
+  .powered-by__details--buy .AnchorLink, .contentItem__footer .AnchorLink,
+  .AnchorLink.footer__noteLink { color: #5fb0e6 !important; }
   /* Unit / label ink inside whole-row links: ESPN greys the label and inks the value near-
      black, so the `a span` blue would erase the label/value split. */
   .Athlete__Stats--label, .powered-by__text,
@@ -251,6 +252,9 @@
   input, textarea, select, .search-box, .Search__Input {
     background-color: #1c2128 !important; color: #e6edf3 !important; border-color: #2d333b !important; }
   input::placeholder { color: #8b949e !important; }
+  /* A .dropdown pill draws its own fill and rounded border; the square <select> inside it
+     must stay clear or it paints over the pill's outline. */
+  .dropdown__select { background-color: transparent !important; }
   /* The magnifier is a BLACK raster PNG background-image, untouchable by fill/color. Zero the
      button's own fill so the invert flips only the glyph. */
   .btn-search { background-color: transparent !important; filter: invert(1) !important; }
@@ -719,6 +723,9 @@
   .dropdown, .dropdown--md, .dropdown--sm, .dropdown--lg, .ButtonGroup,
   .filters__seasonDropdown, .pageHeading__team-stats-dropdown {
     background-color: #1c2128 !important; border-color: #2d333b !important; }
+  /* Inside the rounded ButtonGroup pill only the active segment is filled; a filled square
+     idle segment overhangs the pill's rounded end. */
+  .ButtonGroup .Button--filter:not(.Button--active) { background-color: transparent !important; }
 
   /* ---- Player page: header image container + "Switch Player" flyout (default white) ---- */
   .PlayerHeader__Image_Container, [class*="PlayerHeader__Image"] { background-color: #1c2128 !important; }
@@ -1030,6 +1037,21 @@
   .Gamecast__Baseball .headshot { background-color: #1c2128 !important; }
   /* White-on-white natively; let the darked panel show through. */
   .FieldView__Square--hidden { background-color: transparent !important; }
+  /* Football field bands: the dark band fills through --icon-default, an ICON token our fusion
+     block lightens, so the stripes invert. Values follow ESPN's own `.theme.dark` field. */
+  .FieldView .tenYardFill { fill: #21262d !important; }
+  .FieldView .tenYardFill--dark { fill: #2d333b !important; }
+  .FieldView--blue .tenYardFill { fill: #133778 !important; }
+  .FieldView--blue .tenYardFill--dark { fill: #0d2450 !important; }
+  .FieldView--red-zone-left .redzone--left.tenYardFill,
+  .FieldView--red-zone-right .redzone--right.tenYardFill { fill: #402324 !important; }
+  /* The ball-path overlay is drawn in near-black ink with a white halo stroke underneath. */
+  .FieldView .BallPath, .FieldView .DriveStart { stroke: #e6edf3 !important; }
+  .FieldView .BallPath--background { stroke: #1c2128 !important; }
+  .FieldView .BallPath--penalty { stroke: #ffff00 !important; }
+  .FieldView .BallPath__X { stroke: #ff5a5a !important; }
+  .FieldView .TeamLogoBubble__arrow { fill: #e6edf3 !important; }
+  .FieldView .TeamLogoBubble__arrow--penalty { fill: #ffff00 !important; }
   /* The EMPTY pitch-count orb is a solid WHITE fill while --filled is a coloured disc, so on
      dark an empty orb reads as LIT. Hollow slot with a muted ring; --filled keeps ESPN's
      colour as the signal. ---- */
@@ -1344,6 +1366,69 @@
     color: #4ac76a !important; -webkit-text-fill-color: #4ac76a !important; }
   .GameResults.GameResults--loss {
     color: #ff5a5a !important; -webkit-text-fill-color: #ff5a5a !important; }
+
+  /* ---- Golf leaderboard. The expanded player row is a `var(--color-neutral-0, #fff)` panel;
+     its skewed .Leaderboard__Overlay plates and the headshot divider fade the photo into that
+     same panel colour, so all three move together. ESPN ships a --dark variant it never adds.
+     ---- */
+  .Leaderboard__Player__Detail {
+    background-color: #1c2128 !important; border-bottom-color: #2d333b !important; }
+  .Leaderboard__Overlay { background-color: #1c2128 !important; }
+  .Leaderboard__Overlay_Detail { border-right-color: #1c2128 !important; }
+  /* The Follow pill inks through `var(--text-action-branded-default,
+     var(--color-combo-white-gray100))`; the fallback is a surface token we darken. */
+  .Leaderboard__Follow {
+    --text-action-branded-default: #ffffff !important; border-color: #3772df !important; }
+  /* Hole-score chips keep their pastel fills; the number on them is dark ink. */
+  .Scorecard__Score--eagle, .Scorecard__Score--double-eagle, .Scorecard__Score--birdie,
+  .Scorecard__Score--bogey, .Scorecard__Score--double-bogey {
+    color: #121213 !important; -webkit-text-fill-color: #121213 !important; }
+  /* Position movement: ESPN inks the arrow AND the count green/red; the blanket span ink
+     greys the count. */
+  .Table__TD .mv.up { color: #4ac76a !important; }
+  .Table__TD .mv.down { color: #ff5a5a !important; }
+  .Table__TD .mv.up use { fill: #4ac76a !important; }
+  .Table__TD .mv.down use { fill: #ff5a5a !important; }
+  /* Rankings / FPI trend column: the same up/down pair, inked for white paper. */
+  .trend.positive { color: #4ac76a !important; }
+  .trend.negative { color: #ff5a5a !important; }
+  .trend.positive .icon__svg { fill: #4ac76a !important; }
+  .trend.negative .icon__svg { fill: #ff5a5a !important; }
+  /* Column dividers between side-by-side polls are a pseudo filled with a light neutral. */
+  .InnerLayout__child--dividers::before { background-color: #2d333b !important; }
+
+  /* ---- NFL depth chart: the injury tag after a player name and the glossary codes are ESPN
+     red; both are spans under the blanket span ink. ---- */
+  .nfl-injuries-status, .nfl-depth-glossary-injuries .glossary__abbr {
+    color: #ff5a5a !important; }
+  .DepthChart__footer { color: #9aa4ae !important; }
+
+  /* ---- Live football drive chart (scoreboard). A light track with a dark progress fill
+     and dark yard markers, the red zone in ESPN red: track and fill swap ends on dark. ---- */
+  .DriveChart2D__Bar { background-color: #3a4149 !important; }
+  .DriveChart2D__ProgressBar { background-color: #9aa4ae !important; }
+  .DriveChart2D__Markers { color: #9aa4ae !important; }
+  .DriveChart2D__Marker::before { background-color: #6e7681 !important; }
+  .DriveChart2D__DownAndDistance { color: #c4cdd6 !important; }
+  .DriveChart2D__Indicator::after { border-left-color: #c4cdd6 !important; }
+  .DriveChart2D__Marker.DriveChart2D__Marker--redzone,
+  .DriveChart2D--redzone .DriveChart2D__DownAndDistance { color: #ff5a5a !important; }
+  .DriveChart2D__Marker.DriveChart2D__Marker--redzone::before { background-color: #ff5a5a !important; }
+  .DriveChart2D--redzone .DriveChart2D__Indicator::after { border-left-color: #ff5a5a !important; }
+
+  /* ---- Tennis scoreboard match cells carry only prism atomic classes, one class per
+     declaration (`.Ykpiq` is `color:#121213`), so the class names ARE the colour roles:
+     #121213 status / #101113 winner / #6c6d6f + #6c6e6f loser / #48494a seed + round /
+     #d00 live game score. Scoped to the match cell so the same atomic class elsewhere is
+     untouched. The winner caret is the competitor's ::after border triangle. ---- */
+  [data-testid="match-cell"] .Ykpiq, [data-testid="match-cell"] .TXMzn {
+    color: #e6edf3 !important; }
+  [data-testid="match-cell"] .uQOvX, [data-testid="match-cell"] .nPLaK {
+    color: #8b949e !important; }
+  [data-testid="match-cell"] .UavLc { color: #9aa4ae !important; }
+  [data-testid="match-cell"] .vuLkQ { color: #ff5a5a !important; }
+  [data-testid="match-cell"] [data-testid="competitor"]::after {
+    border-right-color: #e6edf3 !important; }
 
   /* ---- ESPN Radio player. The video.js `.audio` skin is the inverse of the video one: solid
      #fff stage, caption layer, now-playing block and settings menu with black ink and black

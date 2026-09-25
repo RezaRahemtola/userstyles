@@ -260,6 +260,17 @@
   a:hover span.icon-cr-warning {
     color: var(--ff-link-hover) !important;
   }
+  /* pasted post markup wraps link text in a bare or `.yshortcuts` span, which the blanket
+     `span` rule below would grey to body copy. Classed/inline-coloured spans (glyphs, badges,
+     counts) keep their own rules. */
+  a span.yshortcuts,
+  a span:not([class]):not([style*="color"]) {
+    color: var(--ff-link) !important;
+  }
+  a:hover span.yshortcuts,
+  a:hover span:not([class]):not([style*="color"]) {
+    color: var(--ff-link-hover) !important;
+  }
   /* these blocks end in bare `<span data-xutime>` dates that only inherit the block grey,
      which the direct `span { color }` declaration below would light. Must stay ABOVE the
      `span._thread` / brand-glyph rules — they tie it and win only on order. */

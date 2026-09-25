@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Sudoku.com Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.1
+@version        1.0.2
 @description    A full dark theme for Sudoku.com — the 9x9 board itself, the number pad, hints, daily challenges, awards, tournaments and every article page.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -173,7 +173,16 @@
     color: #9bc0ff !important;
   }
 
-  /* Burger bars and the header logo are drawn as boxes, not glyphs. */
+  /* Wordmark is an inline SVG: navy "Sudoku", brand-blue dot. */
+  .header_logo path.sudoku-text {
+    fill: #e6edf3 !important;
+  }
+
+  .header_logo path[fill="#325aaf"] {
+    fill: #7ea2ea !important;
+  }
+
+  /* Burger bars are drawn as boxes, not glyphs. */
   .header_burger > div,
   .header_burger:after,
   .header_burger:before {
@@ -325,9 +334,15 @@
     background-color: #39424f !important;
   }
 
-  /* The four glyphs are an icon font, so they take `color`. */
   .game-controls .icon-game-control {
     color: #c4cdd6 !important;
+  }
+
+  /* The glyphs are inline SVG with the brand blue as a fill attribute.
+     Must not be !important: the site's per-control .blocked grey and the
+     narrow-layout grey outrank it and carry the disabled state. */
+  .game-controls .icon-game-control path[fill="#325aaf"] {
+    fill: #7ea2ea;
   }
 
   .game-controls .game-controls-label {
@@ -621,8 +636,13 @@
   }
 
   .app-teaser-info {
-    background-color: #22272e !important;
     color: #c4cdd6 !important;
+  }
+
+  /* Only the sidebar layout plates the store-badge row; the in-flow
+     mobile teaser leaves it bare. */
+  .aside .app-teaser-wrapper .app-teaser-info {
+    background-color: #22272e !important;
   }
 
   .app-info-heading {

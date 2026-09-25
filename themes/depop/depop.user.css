@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Depop Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.19
+@version        1.0.20
 @description    A clean dark theme for Depop: easy on the eyes across home, search, categories and product pages, with prices, sale tags and the Depop red kept readable.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -301,6 +301,18 @@
   li[class*="searchSuggestion"]:hover [class*="categorySuggestionText"],
   li[class*="searchSuggestion"]:focus [class*="categorySuggestionText"],
   li[class*="searchSuggestion"]:active [class*="categorySuggestionText"] {
+    color: #ffffff !important;
+  }
+
+  /* A People row's "Shop" subtitle is muted under the handle at rest and turns white
+     on the hovered row. `li` lifts both over the `[role="banner"] *` ink. */
+  li [class*="shopText"] {
+    color: #8b949e !important;
+  }
+
+  li:hover [class*="shopText"],
+  li:focus [class*="shopText"],
+  li:active [class*="shopText"] {
     color: #ffffff !important;
   }
 
@@ -906,6 +918,12 @@
 
   [class*="emptyStar"] svg path {
     fill: #4a525b !important;
+  }
+
+  /* Review author + date are the subtle caption ink, set a step below the review text;
+     the blanket p rule lands both on one tone. */
+  [class*="authorRow"] p {
+    color: #8b949e !important;
   }
 
   /* The site's only blue affordance, flattened into body copy by the generic

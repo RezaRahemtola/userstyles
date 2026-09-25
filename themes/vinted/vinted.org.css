@@ -653,6 +653,18 @@
   .web_ui__Icon__greyscale-level-6 svg,
   [class*="Icon__greyscale-level-6"] svg {
     fill: #e6edf3 !important; color: #e6edf3 !important; }
+  /* Seller-badge / buyer-protection icon family bakes a pale-mint disc and a
+     #007782 glyph as literal path fills. */
+  .web_ui__Icon__icon svg path[fill="#C9F0EE"],
+  .web_ui__Icon__icon svg path[fill="#c9f0ee"] { fill: #12363d !important; }
+  .web_ui__Icon__icon svg path[fill="#007782"] { fill: #33adb8 !important; }
+  /* The same disc+shield drawn as an external <img> SVG ("Shop and sell safely"
+     card). No filter chain maps disc dark and shield mid while keeping the white
+     tick, so the image is pushed out of its box and a recoloured copy painted as
+     the background. */
+  img[src*="/buyer-protection-shield."] {
+    object-position: -9999px 0 !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' viewBox='0 0 48 48'%3E%3Cpath fill='%2312363d' d='M48 24c0 13.254-10.745 24-24 24C10.746 48 0 37.254 0 24 0 10.745 10.746 0 24 0c13.255 0 24 10.745 24 24'/%3E%3Cpath fill='%2333adb8' d='M24 36s-10-3.6-10-12v-8.4L24 12l10 3.6V24c0 8.4-10 12-10 12'/%3E%3Cpath fill='%23fff' d='M23.202 27.791 18.5 23.152l1.613-1.59 3.089 3.048L28.887 19l1.613 1.59-7.298 7.201Z'/%3E%3C/svg%3E") center / contain no-repeat !important; }
   /* greyscale-level-6 is web_ui's "on-inverse" FOREGROUND (Icon glyphs above, text
      here). Only members whose surface is DARK for us belong. Input__primary must
      NOT be flipped: it fills from --primary-default, where the dark ink is 6:1 and
@@ -805,6 +817,10 @@
   /* An external <img> SVG CSS cannot reach; hue-rotate keeps the invert neutral
      instead of warm. */
   img[src*="user-empty-state"] {
+    filter: invert(1) hue-rotate(180deg) !important; }
+  /* how_it_works "Shop safely" <img> SVGs: black/#333 outline over pale-mint
+     fills; hue-rotate keeps the mint a green once inverted. */
+  img[src*="/media/safe."], img[src*="/media/guarantee."] {
     filter: invert(1) hue-rotate(180deg) !important; }
 
   /* The hard 404 is its own `gnf-*` family, outside web_ui, from an inline <style>.

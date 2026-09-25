@@ -711,7 +711,8 @@
     color: #e6edf3 !important;
   }
 
-  /* Selected nav item: SE marks it `aria-current="page"` (`.youarehere` is gone).
+  /* Selected nav item: SE marks either the link `aria-current="page"` or, on
+     question pages, its parent `li.youarehere[aria-current="true"]`.
      Must out-rank both the ID-carrying at-rest reset and the hover rule, so it
      repeats `#left-sidebar` and sits after them. */
   .left-sidebar .nav-links--link.youarehere,
@@ -721,20 +722,23 @@
   .left-sidebar .nav-links--link[aria-current="page"],
   #left-sidebar .nav-links--link[aria-current="page"],
   #left-sidebar .nav-links--link[aria-current="true"],
-  #left-sidebar .nav-links .nav-links--link[aria-current="page"] {
+  #left-sidebar .nav-links .nav-links--link[aria-current="page"],
+  #left-sidebar .nav-links .youarehere > .nav-links--link {
     background-color: #1c2128 !important;
     border-left: 3px solid #d98b3a !important;
     color: #e6edf3 !important;
   }
 
   #left-sidebar .nav-links .nav-links--link[aria-current="page"]:hover,
-  #left-sidebar .nav-links--link[aria-current="page"]:hover {
+  #left-sidebar .nav-links--link[aria-current="page"]:hover,
+  #left-sidebar .nav-links .youarehere > .nav-links--link:hover {
     background-color: #21262d !important;
   }
 
   /* keep the selected item's label bright (over the generic muted nav-link colour) */
   .nav-links--link[aria-current="page"],
   .nav-links--link[aria-current="page"] .-link--channel-name,
+  .nav-links .youarehere > .nav-links--link .-link--channel-name,
   .nav-links--link:hover .-link--channel-name {
     color: #e6edf3 !important;
   }
@@ -762,7 +766,8 @@
 
   .nav-links--link:hover .svg-icon:not(.fc-white),
   .nav-links--link[aria-current="page"] .svg-icon:not(.fc-white),
-  .left-sidebar .nav-links--link[aria-current="page"] .svg-icon:not(.fc-white) {
+  .left-sidebar .nav-links--link[aria-current="page"] .svg-icon:not(.fc-white),
+  .nav-links .youarehere > .nav-links--link .svg-icon:not(.fc-white) {
     color: #e6edf3 !important;
   }
 

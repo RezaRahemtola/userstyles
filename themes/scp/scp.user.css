@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           SCP Foundation Wiki Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.15
+@version        1.0.16
 @description    A comfortable dark theme for the SCP Foundation Wiki — articles, sidebar, tables, tabs, ratings, forums and search, crimson look intact.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -635,6 +635,12 @@
     background-color: #1a1f26 !important;
     border-color: #3a4048 !important;
     color: #c4cdd6;
+  }
+
+  /* The quote's light paper is the ground of the transparent black-linework PNGs authors drop in it, so it moves onto the image; opaque pictures cover it. A quote naming its own inline paper may be dark, with art drawn for that, so it is excluded. */
+  blockquote:not([style*="background"]) img.image,
+  div.blockquote:not([style*="background"]) img.image {
+    background-color: #dcdcdc;
   }
 
   /* These plates are ours and dark wherever they sit, so the dark tokens are restated: inside an author's light box the paper rule hands the subtree dark inks, which a heading or link here would print on the fill. Every component given a dark fill with !important belongs here. */

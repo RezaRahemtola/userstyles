@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Syosetu (Narou) Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.22
+@version        1.0.23
 @description    Comfortable dark theme for Syosetu (小説家になろう). Easy-on-the-eyes reading for novel chapters, plus the home, rankings, search and bookmark controls.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -1843,6 +1843,12 @@
     background-color: #1c2128 !important;
     color: #c4cdd6 !important;
     border-color: #2d333b !important;
+  }
+  /* The smartphone sheet inks the login-required note red; the PC one (inside
+     .c-announce-box) leaves it plain. */
+  .c-menu .c-announce--note,
+  .l-container > .c-announce--note {
+    color: #ff7b72 !important;
   }
   /* The CONTENT WARNING span. Anchors with the same class stay link-blue via
      .c-announce a, which out-specifies this. */

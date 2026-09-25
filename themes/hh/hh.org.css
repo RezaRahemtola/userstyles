@@ -2399,6 +2399,8 @@
   div, [class*="magritte-text"] {
     color: #c4cdd6 !important; }
   /* metro-line dots are an empty <span class="metro-point"> whose inline line colour paints a ::before "●"; excluding it lets that colour win and keeps the line coding. */
+  /* the site rings each dot with a white text-shadow halo, a light ring on dark */
+  .metro-point { text-shadow: none !important; }
   /* secondary / muted text used widely (#768694, #6a7885, #aabbca, #1b1b1b legacy) */
   [class*="secondary"], [class*="muted"], [data-qa$="-secondary"],
   [data-qa="vacancy-serp__vacancy-address"], [data-qa="vacancy-label-remote"],

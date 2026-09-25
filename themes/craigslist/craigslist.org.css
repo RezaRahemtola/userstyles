@@ -1002,6 +1002,7 @@
   .cl-posting-process.post.side_edit_image .images .imgbox-rotate-image,
   .cl-posting-viewer .cl-close-group .bd-button,
   .cl-posting-viewer .cl-prev-next-group .bd-button,
+  .cl-search-filters-panel .cl-title-bar .back-and-title-links h1,
   .cl-search-map .leaflet-container a.cl-app-anchor,
   .homepage #rightbar h5,
   .searching .cl-chat-navigator .header .search-button,
@@ -1597,6 +1598,21 @@
     border-color: #55396c !important;
   }
 
+  .cl-reply-flap .reply-options .reply-option-section .reply-content .reply-copy-button .label {
+    color: #dbb6f0 !important;
+  }
+
+  .cl-reply-flap .reply-options .reply-option-section .reply-content .reply-copy-button:hover .label {
+    color: #ecd6f8 !important;
+  }
+
+  /* The AOL sprite cell is a black monochrome wordmark; the other
+     webmail cells are coloured and stay untouched. */
+  .cl-reply-flap .reply-options .reply-option-section .reply-content-email .reply-email-webmail-link.aol::before,
+  .reply-flap .reply-email.aol::before {
+    filter: invert(1) !important;
+  }
+
   .cl-reply-button > button:hover,
   .actions-combo .reply-button:hover,
   .show-phone:hover,
@@ -1616,6 +1632,19 @@
 
   a.show-contact {
     color: #5fb0e6 !important;
+  }
+
+  /* Best-of heart: recessed until hovered or nominated. */
+  .posting .bestof-icon {
+    color: #4a525c !important;
+  }
+
+  .posting .bestof-link:hover .bestof-icon {
+    color: #f4a6c0 !important;
+  }
+
+  .posting .bestof-icon.done {
+    color: #f85149 !important;
   }
 
   a.show-contact:hover {

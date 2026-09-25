@@ -1836,6 +1836,12 @@
     color: #c4cdd6 !important;
     border-color: #2d333b !important;
   }
+  /* The smartphone sheet inks the login-required note red; the PC one (inside
+     .c-announce-box) leaves it plain. */
+  .c-menu .c-announce--note,
+  .l-container > .c-announce--note {
+    color: #ff7b72 !important;
+  }
   /* The CONTENT WARNING span. Anchors with the same class stay link-blue via
      .c-announce a, which out-specifies this. */
   .c-announce__emphasis {

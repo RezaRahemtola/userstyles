@@ -886,6 +886,17 @@
   [data-widget="webInstallmentPurchase"] {
     --textDarkKey: #070707 !important;
   }
+  /* INSTALMENT ROW ("Оплатить позже") — a rounded rgba(0,48,120,.04) plate
+     (the overflow-hidden wrapper's FIRST child, erased by the grid neutraliser)
+     swept every few seconds by its SECOND, empty child: a 104x56 absolute
+     white .6–.8 gradient, animated on `left` only. Natively a faint gloss on
+     near-white; at full strength on dark it is a bright slab over the label. */
+  [data-widget="webPdpGrid"] [data-widget="webInstallmentPurchase"] > div > div:first-child {
+    background-color: var(--d-surface) !important;
+  }
+  [data-widget="webInstallmentPurchase"] > div > div + div:empty {
+    opacity: 0.1 !important;
+  }
 
   /* MAIN CTA BUTTON (В корзину) — keep the label white on the blue fill. The
      secondary buttons (Купить сейчас / Оплатить позже) are excluded: they ship
@@ -1046,6 +1057,12 @@
   [data-widget="webListReviews"] span[class*="rpProduct_"][class*=" "],
   [data-widget="webListReviews"] div > span + span {
     color: var(--d-blue-ink) !important;
+  }
+  /* The UNSELECTED sort option is natively muted rgba(0,26,51,.6), not body
+     ink: one module class, inside a wrapper SPAN that follows the row's
+     "Показать сначала:" label. */
+  [data-widget="webListReviews"] div > span[class*="rpProduct_"]:first-child ~ span > span[class*="rpProduct_"]:not([class*="\20"]) {
+    color: var(--d-text-3) !important;
   }
   /* Two more action labels the DIV blanket swallows, both natively #005bff and wrapped in a
      component whose label is a DIV: the "N комментариев" toggle (Ozon's link component, id
@@ -1620,6 +1637,12 @@
   }
   [data-widget="webAspects"] span > span:not([class]) {
     color: var(--d-text) !important;
+  }
+  /* Two-line chips ("250" over "302 ₽/100 гр"): the value and its unit-price
+     subline are sibling classed wrappers around classless spans; the SECOND is
+     natively muted rgba(0,26,51,.6). */
+  [data-widget="webAspects"] span > span[class] + span[class] > span:not([class]) {
+    color: var(--d-text-3) !important;
   }
   [data-widget="webAspects"] span[class*="tsBody"] > span[class*="pdp_"] {
     color: var(--d-red) !important;

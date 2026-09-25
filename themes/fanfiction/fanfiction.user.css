@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           FanFiction.Net Dark
 @namespace      github.com/RezaRahemtola/userstyles
-@version        1.0.16
+@version        1.0.17
 @description    A comfortable dark theme for FanFiction.Net and FictionPress — easy-on-the-eyes story reader, browse filters, profiles and forums.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/RezaRahemtola/userstyles
@@ -266,6 +266,17 @@
     color: var(--ff-link) !important;
   }
   a:hover span.icon-cr-warning {
+    color: var(--ff-link-hover) !important;
+  }
+  /* pasted post markup wraps link text in a bare or `.yshortcuts` span, which the blanket
+     `span` rule below would grey to body copy. Classed/inline-coloured spans (glyphs, badges,
+     counts) keep their own rules. */
+  a span.yshortcuts,
+  a span:not([class]):not([style*="color"]) {
+    color: var(--ff-link) !important;
+  }
+  a:hover span.yshortcuts,
+  a:hover span:not([class]):not([style*="color"]) {
     color: var(--ff-link-hover) !important;
   }
   /* these blocks end in bare `<span data-xutime>` dates that only inherit the block grey,

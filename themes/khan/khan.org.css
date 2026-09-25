@@ -553,6 +553,14 @@
      the element types. */
   #main-content button[aria-label^="Play video"] > div > div { background-color: #2563c9; }
   #main-content button[aria-label^="Play video"]:hover > div > div { background-color: #2f6fd6; }
+  /* Home "Get started as a..." role cards are opaque plates that, at narrow widths, sit over
+     the hero ramp art; a transparent card lets the art through. Title ink over a muted
+     description is the native hierarchy. */
+  #main-content h2 ~ a[href^="/signup/"][class] { background-color: #1c2128; }
+  #main-content h2 ~ a[href^="/signup/"] > div > span { color: #9aa4af !important; }
+  /* Its hover/focus ring is an indigo outline offset by a paper-white spread shadow. */
+  #main-content h2 ~ a[href^="/signup/"]:hover,
+  #main-content h2 ~ a[href^="/signup/"]:focus-visible { box-shadow: 0 0 0 2px #14181d !important; }
 
   /* Khan's list ROWS — course-unit rail, lesson rail, search result card — are anchors whose
      only hover affordance is a fill, and the neutralizer flattens BOTH states. Restore the
@@ -564,6 +572,9 @@
   nav[data-testid="course-unit-sidebar"] a:hover,
   [data-testid="learnable-content-cells"] a:hover,
   .search_results ul > li > div > a:hover { background-color: #1c2128 !important; }
+  /* Search's "Find content that matches your state standards" callout is a pale-blue plate
+     beside a brand-blue `::before` bar; without the plate the bar floats. */
+  #main-content a[href^="/regions/"][class] { background-color: #18222f; }
   /* The CURRENT row of the course-unit rail and the lesson rail is a pale-blue plate under a
      brand-blue title (`aria-current` is the only state carrier); the neutralizer and the shell
      ink rules flatten both, leaving only the 4px edge bar. Placed after the hover rules, which
@@ -623,6 +634,9 @@
   [data-testid="mastery-practice-content-item"] > div > div > span:first-child:not(:last-child) {
     color: #5fb0e6 !important;
   }
+  /* The course page's personalised "Up next for you:" (the `._x7kvevl` card) carries the same
+     blue eyebrow as the span right before its `unit-header` link. */
+  #main-content span._p3we8bu { color: #5fb0e6 !important; }
   /* The unit card has no border, only a subtle plate the neutralizer strips, which leaves its
      top accent and column divider floating. Element type ties the neutralizer; source order wins. */
   #main-content div[data-testid="mastery-practice-content-item"] { background-color: #1c2128; }

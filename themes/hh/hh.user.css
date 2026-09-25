@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           hh.ru Dark (HeadHunter)
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.27
+@version        1.0.28
 @description    A comfortable dark theme for HeadHunter — hh.ru, hh.kz, hh.uz, rabota.by and headhunter.kg. Job search, listings and company pages, easy on the eyes.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -2364,6 +2364,8 @@
   div, [class*="magritte-text"] {
     color: #c4cdd6 !important; }
   /* metro-line dots are an empty <span class="metro-point"> whose inline line colour paints a ::before "●"; excluding it lets that colour win and keeps the line coding. */
+  /* the site rings each dot with a white text-shadow halo, a light ring on dark */
+  .metro-point { text-shadow: none !important; }
   /* secondary / muted text used widely (#768694, #6a7885, #aabbca, #1b1b1b legacy) */
   [class*="secondary"], [class*="muted"], [data-qa$="-secondary"],
   [data-qa="vacancy-serp__vacancy-address"], [data-qa="vacancy-label-remote"],

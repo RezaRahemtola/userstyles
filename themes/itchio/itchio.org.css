@@ -1597,11 +1597,18 @@
   body:not(.game_layout_widget):not(.user_layout_widget):not(.jam_layout_widget):not(.widget_layout_widget) .events_page .event_row .event_header {
     background-color: #1a1f26 !important;
   }
-  /* .outline_button in its white rest state; the generic hover rule already fills them red. */
+  /* .outline_button in its white rest state. This rest rule ties the generic `.outline_button:hover`
+     on specificity and comes later, so the red hover fill is restated here. */
   body:not(.game_layout_widget):not(.user_layout_widget):not(.jam_layout_widget):not(.widget_layout_widget) .events_page .outline_button,
   body:not(.game_layout_widget):not(.user_layout_widget):not(.jam_layout_widget):not(.widget_layout_widget) .feed_page .outline_button {
     background-color: #1c2128 !important;
     border-color: #2d333b !important;
+  }
+  body:not(.game_layout_widget):not(.user_layout_widget):not(.jam_layout_widget):not(.widget_layout_widget) .events_page .outline_button:hover,
+  body:not(.game_layout_widget):not(.user_layout_widget):not(.jam_layout_widget):not(.widget_layout_widget) .feed_page .outline_button:hover {
+    background-color: #e8446a !important;
+    border-color: #e8446a !important;
+    color: #ffffff !important;
   }
 
   /* Sale rows / goal bars */

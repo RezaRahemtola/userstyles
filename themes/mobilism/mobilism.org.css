@@ -1742,6 +1742,11 @@
     color: #d18ee2 !important;
   }
 
+  #phpbb [style*="#BF0080"],
+  #phpbb [style*="#bf0080"] {
+    color: #f06ab0 !important;
+  }
+
   #phpbb [style*="#006600"],
   #phpbb [style*="#008000"],
   #phpbb [style*="#006400"] {

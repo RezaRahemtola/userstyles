@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Mobilism Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.9
+@version        1.0.10
 @description    A complete dark theme for the Mobilism forum — index, topic lists, posts, profiles and forms — with the blue Mobilism identity kept intact.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -1748,6 +1748,11 @@
   #phpbb [style*="#4B0082"],
   #phpbb [style*="#4b0082"] {
     color: #d18ee2 !important;
+  }
+
+  #phpbb [style*="#BF0080"],
+  #phpbb [style*="#bf0080"] {
+    color: #f06ab0 !important;
   }
 
   #phpbb [style*="#006600"],
