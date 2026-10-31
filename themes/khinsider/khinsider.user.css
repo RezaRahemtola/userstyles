@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           KHInsider Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.18
+@version        1.0.19
 @description    A clean, comfortable dark theme for KHInsider — easy on the eyes across album pages, song lists, the audio player, search and comments.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -313,6 +313,7 @@
   ::-webkit-scrollbar-track { background: #14181d; }
   ::-webkit-scrollbar-thumb { background: #2d333b; border-radius: 6px; }
   ::-webkit-scrollbar-thumb:hover { background: #3a4250; }
+  ::-webkit-scrollbar-corner { background: #14181d; }
 }
 
 @-moz-document url-prefix("https://downloads.khinsider.com/forums") {

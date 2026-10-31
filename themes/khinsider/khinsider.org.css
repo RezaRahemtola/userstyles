@@ -305,6 +305,7 @@
   ::-webkit-scrollbar-track { background: #14181d; }
   ::-webkit-scrollbar-thumb { background: #2d333b; border-radius: 6px; }
   ::-webkit-scrollbar-thumb:hover { background: #3a4250; }
+  ::-webkit-scrollbar-corner { background: #14181d; }
 }
 
 @-moz-document url-prefix("https://downloads.khinsider.com/forums") {

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           SCP Foundation Wiki Dark
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.16
+@version        1.0.17
 @description    A comfortable dark theme for the SCP Foundation Wiki — articles, sidebar, tables, tabs, ratings, forums and search, crimson look intact.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -67,6 +67,11 @@
   #page-content,
   #skrollr-body,
   #html-body {
+    background-color: transparent;
+  }
+
+  /* theme:word-processor paints its page white as `div#main-content`, which outranks the group above; the skin's own sheet loads after this one, so a tie still loses. */
+  html div#main-content {
     background-color: transparent;
   }
 
@@ -289,6 +294,13 @@
     color: var(--link-color);
   }
 
+  /* .slider sweeps --active in from the left on hover/focus and knocks its label out white; the rule above outweighs the site's own .slider state rule. */
+  #main-content #page-content a.core-link.slider:hover,
+  #main-content #page-content a.core-link.slider:focus,
+  #main-content #page-content a.core-link.slider:focus-within {
+    color: #fff;
+  }
+
   /* The discord-chat component draws Discord's own dark client, so its links keep Discord's blue. */
   #main-content #page-content .discord a,
   #main-content #page-content .discord a:visited,
@@ -464,16 +476,17 @@
   }
 
   /* Search button. BH clips this input to a mask-image and paints the magnifier with the element's own BACKGROUND, so a flat fill here becomes the icon's colour; the skins want opposite values, so it reads a token. The HOVER token on purpose - themes pitch the resting end near-black for their light bar.
-     Skins keeping a real "Search" button take the dark fallback their near-white label needs. No background-IMAGE is stated, so Sigma-9's gradient survives. theme:newspaper, monotypical and cosmonaut draw the magnifier from #search-top-box::before in their accent and define no BH token, so the fallback is what that glyph reads against - hence the page floor, with the maroon kept on the border. */
+     Skins keeping a real "Search" button take the dark fallback their near-white label needs. No background-IMAGE is stated, so Sigma-9's gradient survives. theme:newspaper, monotypical and cosmonaut draw the magnifier from #search-top-box::before in their accent and define no BH token, so the fallback is what that glyph reads against - hence the page floor, with the maroon kept on the border.
+     The Basalt family draws its magnifier from a masked #search-top-box::after UNDER this submit (transparent, flex item, z-index 2), so any fill hides it. `--basalt-main-text-color` is a bare channel triple, invalid as a colour: where the family defines it the fill computes transparent, elsewhere the fallback applies. */
   #search-top-box-form input[type="submit"] {
-    background-color: rgb(var(--search-icon-hover-color, 26, 31, 38)) !important;
+    background-color: var(--basalt-main-text-color, rgb(var(--search-icon-hover-color, 26, 31, 38))) !important;
     border-color: #6d4a4a !important;
   }
 
   /* The base fill above is !important and would freeze the skin's own hover swap. The fallback goes DARKER: the pressed cue is the border, and an accent glyph over this plate loses contrast against any lift. */
   #search-top-box-form input[type="submit"]:hover,
   #search-top-box-form input[type="submit"]:focus {
-    background-color: rgb(var(--search-icon-hover-color, 13, 17, 23)) !important;
+    background-color: var(--basalt-main-text-color, rgb(var(--search-icon-hover-color, 13, 17, 23))) !important;
     border-color: #b98a8a !important;
   }
 
@@ -1167,6 +1180,9 @@
   div.page-rate-widget-box .ratedown a {
     color: #e8949a !important;
     border-color: #5a2f2f !important;
+
+    /* component:sigma-plus fills the anchor from this token, near-white by default. No background-color here: skins' own button fills at rest must survive. */
+    --sp_rate-module-button-background: transparent;
   }
 
   div.page-rate-widget-box .rateup a:hover,
@@ -1223,6 +1239,11 @@
 
   .creditButton a:hover {
     color: #fff !important;
+  }
+
+  /* Basalt draws the credit button as a ::before plate in this token under a masked ::after glyph; skins pitch it to their light widget paper (512-onwards, hytoth-two). The glyph token is left to the skin. */
+  div.rate-box-with-credit-button .creditButton > p > a {
+    --rate-module-info-background-color: 34, 40, 47;
   }
 
   /* The panel's surface is a background-IMAGE - a grey title strip over a white body - so a background-color alone never reaches it. */
@@ -2176,14 +2197,14 @@
   }
 
   /* The statement banner is a knocked-out slab: plate from --dark, label and masked icon from --light, which the remap above swaps into a light plate. Handed back as a raised dark plate with white ink. The ink outweighs the core-link rule in every state; the hover sweep is --active, which white still reads on. */
-  #page-content #u-fp-statement .survey-link {
+  #page-content .fp-statement .survey-link {
     --dark: #2d333b;
     --light: #fff;
   }
 
-  #main-content #page-content #u-fp-statement a.survey-link,
-  #main-content #page-content #u-fp-statement a.survey-link:visited,
-  #main-content #page-content #u-fp-statement a.survey-link:hover {
+  #main-content #page-content .fp-statement a.survey-link,
+  #main-content #page-content .fp-statement a.survey-link:visited,
+  #main-content #page-content .fp-statement a.survey-link:hover {
     color: var(--light);
   }
 
@@ -2278,12 +2299,21 @@
   }
 
   #page-content .event-banner,
-  #page-content .event-banner p,
   #page-content .event-banner li,
   #page-content .event-banner dd,
   #page-content .event-banner dt,
   #page-content .event-banner td {
     color: #1b1815 !important;
+  }
+
+  /* Paragraphs take their wrapper's ink: a dark-art banner names its own light title colour on a div around the p. */
+  #page-content .event-banner p {
+    color: inherit !important;
+  }
+
+  /* The section head sits on the page ground above the art, not on it. */
+  #page-content .event-banner > .section-head {
+    --dark: #e6edf3;
   }
 
   /* The front page resets these to bare strips inside its category cards. */
@@ -2371,9 +2401,12 @@
     color: var(--scp-link) !important;
   }
 
+  /* BH and Basalt skins slide a plate in their accent under the hovered link (light on some skins, dark on others), so the label takes the skin's own hover ink; Sigma-9 has neither token and no plate. Some plates are gradient IMAGES (laughter-and-knives, aesthetic-theme), so a transparent ::before background-color does not mean no plate. */
   #side-bar div.menu-item a:hover,
-  #interwiki div.menu-item a:hover {
-    color: var(--scp-link-hover) !important;
+  #side-bar div.menu-item a:focus,
+  #interwiki div.menu-item a:hover,
+  #interwiki div.menu-item a:focus {
+    color: rgb(var(--sidebar-links-hover-text-color, var(--side-bar-link-color-hover, 255, 143, 151))) !important;
   }
 
   /* SITE SEARCH (the Crom widget's host page) */
@@ -2470,5 +2503,40 @@
   textarea::placeholder {
     color: #8b949e !important;
     opacity: 1;
+  }
+}
+
+/* The staff countdown timer, framed into forum posts and pages. A dark color-scheme on both sides lets the frame canvas stay transparent over whatever surface holds it. */
+@-moz-document url-prefix("https://scpwiki.github.io/timer/") {
+
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: transparent !important;
+    color: #c4cdd6 !important;
+  }
+
+  #title.progress {
+    color: #e6edf3 !important;
+  }
+
+  #title.finished {
+    color: #3fb950 !important;
+  }
+
+  #title.error {
+    color: #ff7b72 !important;
+  }
+
+  #clock {
+    background-color: #1c2128 !important;
+  }
+
+  .unit-value {
+    background-color: #2d333b !important;
+    color: #e6edf3 !important;
   }
 }

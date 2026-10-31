@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           hh.ru Dark (HeadHunter)
 @namespace      github.com/rezarahemtola/userstyles
-@version        1.0.28
+@version        1.0.29
 @description    A comfortable dark theme for HeadHunter — hh.ru, hh.kz, hh.uz, rabota.by and headhunter.kg. Job search, listings and company pages, easy on the eyes.
 @author         Reza Rahemtola
 @homepageURL    https://github.com/rezarahemtola/userstyles
@@ -102,6 +102,12 @@
     --magritte-color-stroke-phantom-v24-7-2: #2d333b;
     --magritte-color-stroke-state-neutral-hovered-v24-7-2: #3a424c;
     --magritte-color-stroke-state-neutral-pressed-v24-7-2: #3a424c;
+    /* a hover-enabled card's default hover ring (the employer-reviews micro-frontend) */
+    --magritte-color-stroke-state-phantom-hovered-v24-7-2: #3a424c;
+    --magritte-color-stroke-state-phantom-pressed-v24-7-2: #3a424c;
+    --magritte-color-stroke-neutral-phantom-v24-7-2: #2d333b;
+    --magritte-color-stroke-state-neutral-phantom-hovered-v24-7-2: #3a424c;
+    --magritte-color-stroke-state-neutral-phantom-pressed-v24-7-2: #3a424c;
     /* floating surfaces */
     --magritte-color-component-drop-background-content-v24-7-2: #1c2128;
     --magritte-color-component-modal-background-content-v24-7-2: #1c2128;
@@ -1100,7 +1106,7 @@
     --magritte-color-component-segmented-item-background-state-unselected-pressed-v25-0-0: #2d333b;
     --magritte-color-component-switch-background-state-container-unchecked-pressed-v25-0-0: #4a545f;
 
-    /* --- Magritte v25-0-1 (current live suffix) --- Probe the live suffix FIRST on every patrol: the set re-versions and the button component migrates first, so a stale suffix means #fff surfaces and #000 text. Older suffixes stay declared — one that drops out of :root can come back. */
+    /* --- Magritte v25-0-1 (superseded by v25-1-0 below) --- */
     --magritte-color-background-primary-v25-0-1: #14181d;
     --magritte-color-background-body-v25-0-1: #14181d;
     --magritte-color-background-secondary-v25-0-1: #1c2128;
@@ -1373,6 +1379,554 @@
     --magritte-color-component-checkable-card-stroke-state-unchecked-disabled-v25-0-1: #2d333b;
     --magritte-color-component-segmented-item-background-state-unselected-pressed-v25-0-1: #2d333b;
     --magritte-color-component-switch-background-state-container-unchecked-pressed-v25-0-1: #4a545f;
+
+    /* --- Magritte v25-1-0 (superseded by v26-0-2 below) --- */
+    --magritte-color-background-primary-v25-1-0: #14181d;
+    --magritte-color-background-body-v25-1-0: #14181d;
+    --magritte-color-background-secondary-v25-1-0: #1c2128;
+    --magritte-color-background-tertiary-v25-1-0: #21262d;
+    --magritte-color-background-state-primary-hovered-v25-1-0: #14181d;
+    --magritte-color-background-state-primary-pressed-v25-1-0: #14181d;
+    --magritte-color-background-state-secondary-hovered-v25-1-0: #21262d;
+    --magritte-color-background-state-secondary-pressed-v25-1-0: #2d333b;
+    --magritte-color-background-state-tertiary-hovered-v25-1-0: #2d333b;
+    --magritte-color-background-state-tertiary-pressed-v25-1-0: #2d333b;
+    --magritte-color-background-accent-secondary-v25-1-0: #1f3550;
+    --magritte-color-background-positive-secondary-v25-1-0: #16301f;
+    --magritte-color-background-negative-secondary-v25-1-0: #3a231e;
+    --magritte-color-background-warning-secondary-v25-1-0: #33261a;
+    --magritte-color-background-special-secondary-v25-1-0: #241d33;
+    --magritte-color-background-dreamy-secondary-v25-1-0: #16303c;
+    --magritte-color-background-lovely-secondary-v25-1-0: #3a1c24;
+    --magritte-color-background-vivid-secondary-v25-1-0: #332c14;
+    --magritte-color-text-primary-v25-1-0: #e6edf3;
+    --magritte-color-text-secondary-v25-1-0: #8b949e;
+    --magritte-color-text-dense-v25-1-0: #c4cdd6;
+    --magritte-color-text-accent-v25-1-0: #5fb0e6;
+    --magritte-color-text-accent-secondary-v25-1-0: #5fb0e6;
+    --magritte-color-text-state-primary-hovered-v25-1-0: #ffffff;
+    --magritte-color-text-state-primary-pressed-v25-1-0: #e6edf3;
+    --magritte-color-icon-primary-v25-1-0: #c4cdd6;
+    --magritte-color-icon-secondary-v25-1-0: #8b949e;
+    --magritte-color-icon-accent-v25-1-0: #5fb0e6;
+    --magritte-color-icon-accent-secondary-v25-1-0: #5fb0e6;
+    --magritte-color-icon-state-primary-hovered-v25-1-0: #e6edf3;
+    --magritte-color-icon-state-primary-pressed-v25-1-0: #ffffff;
+    --magritte-color-icon-state-secondary-hovered-v25-1-0: #c4cdd6;
+    --magritte-color-stroke-neutral-v25-1-0: #2d333b;
+    --magritte-color-stroke-neutral-heavy-v25-1-0: #3a424c;
+    --magritte-color-stroke-phantom-v25-1-0: #2d333b;
+    --magritte-color-stroke-state-neutral-hovered-v25-1-0: #3a424c;
+    --magritte-color-stroke-state-neutral-pressed-v25-1-0: #3a424c;
+    --magritte-color-component-drop-background-content-v25-1-0: #1c2128;
+    --magritte-color-component-modal-background-content-v25-1-0: #1c2128;
+    --magritte-color-component-input-background-field-v25-1-0: #1c2128;
+    --magritte-color-component-input-background-state-field-hovered-v25-1-0: #1c2128;
+    --magritte-color-component-input-background-state-field-focused-v25-1-0: #1c2128;
+    --magritte-color-component-input-background-state-field-invalid-v25-1-0: #1c2128;
+    --magritte-color-component-input-background-state-field-disabled-v25-1-0: #181d23;
+    --magritte-color-component-input-text-content-v25-1-0: #e6edf3;
+    --magritte-color-component-input-text-label-v25-1-0: #8b949e;
+    --magritte-color-component-input-text-placeholder-v25-1-0: #8b949e;
+    --magritte-color-component-input-text-postfix-v25-1-0: #8b949e;
+    --magritte-color-component-input-icon-content-v25-1-0: #8b949e;
+    --magritte-color-component-input-stroke-field-v25-1-0: #2d333b;
+    --magritte-color-component-button-background-neutral-v25-1-0: #30363d;
+    --magritte-color-component-button-background-neutral-secondary-v25-1-0: #21262d;
+    --magritte-color-component-button-background-accent-v25-1-0: #2f81f7;
+    --magritte-color-component-button-background-accent-secondary-v25-1-0: #1f3550;
+    --magritte-color-component-button-background-state-neutral-hovered-v25-1-0: #3a424c;
+    --magritte-color-component-button-background-state-neutral-pressed-v25-1-0: #3a424c;
+    --magritte-color-component-button-background-state-neutral-secondary-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-button-background-state-neutral-secondary-pressed-v25-1-0: #2d333b;
+    --magritte-color-component-button-background-state-accent-hovered-v25-1-0: #4c9bff;
+    --magritte-color-component-button-background-state-accent-pressed-v25-1-0: #4c9bff;
+    --magritte-color-component-button-background-state-accent-secondary-hovered-v25-1-0: #24406040;
+    --magritte-color-component-button-text-neutral-secondary-v25-1-0: #e6edf3;
+    --magritte-color-component-button-text-neutral-tertiary-v25-1-0: #c4cdd6;
+    --magritte-color-component-button-text-accent-secondary-v25-1-0: #5fb0e6;
+    --magritte-color-component-button-text-accent-tertiary-v25-1-0: #5fb0e6;
+    --magritte-color-component-button-icon-neutral-secondary-v25-1-0: #e6edf3;
+    --magritte-color-component-button-icon-neutral-tertiary-v25-1-0: #c4cdd6;
+    --magritte-color-component-button-icon-accent-secondary-v25-1-0: #5fb0e6;
+    --magritte-color-component-button-icon-accent-tertiary-v25-1-0: #5fb0e6;
+    --magritte-color-component-tag-background-neutral-v25-1-0: #21262d;
+    --magritte-color-component-tag-background-accent-v25-1-0: #1f3550;
+    --magritte-color-component-tag-background-positive-v25-1-0: #16301f;
+    --magritte-color-component-tag-background-negative-v25-1-0: #3a231e;
+    --magritte-color-component-tag-background-warning-v25-1-0: #33261a;
+    --magritte-color-component-tag-background-special-v25-1-0: #241d33;
+    --magritte-color-component-tag-background-on-surface-neutral-v25-1-0: #21262d;
+    --magritte-color-component-tag-background-on-surface-accent-v25-1-0: #1f3550;
+    --magritte-color-component-tag-background-on-surface-positive-v25-1-0: #16301f;
+    --magritte-color-component-tag-background-on-surface-negative-v25-1-0: #3a231e;
+    --magritte-color-component-tag-background-on-surface-warning-v25-1-0: #33261a;
+    --magritte-color-component-tag-background-on-surface-special-v25-1-0: #241d33;
+    --magritte-color-component-chips-background-unchecked-neutral-v25-1-0: #21262d;
+    --magritte-color-component-chips-background-unchecked-neutral-secondary-v25-1-0: #21262d;
+    --magritte-color-component-chips-background-unchecked-accent-v25-1-0: #1f3550;
+    --magritte-color-component-chips-background-checked-neutral-v25-1-0: #1f3550;
+    --magritte-color-component-chips-background-checked-neutral-secondary-v25-1-0: #21262d;
+    --magritte-color-component-chips-background-checked-accent-v25-1-0: #2f81f7;
+    --magritte-color-component-chips-background-state-unchecked-neutral-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-chips-background-state-unchecked-neutral-secondary-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-chips-background-state-unchecked-accent-hovered-v25-1-0: #24406b;
+    --magritte-color-component-chips-background-state-checked-neutral-hovered-v25-1-0: #24406b;
+    --magritte-color-component-chips-background-state-checked-neutral-secondary-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-chips-text-unchecked-neutral-v25-1-0: #c4cdd6;
+    --magritte-color-component-chips-text-unchecked-neutral-secondary-v25-1-0: #c4cdd6;
+    --magritte-color-component-chips-text-unchecked-accent-v25-1-0: #5fb0e6;
+    --magritte-color-component-chips-text-checked-neutral-secondary-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-text-state-unchecked-neutral-hovered-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-text-state-unchecked-neutral-secondary-hovered-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-text-state-checked-neutral-secondary-hovered-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-text-state-unchecked-accent-hovered-v25-1-0: #9bd4ff;
+    --magritte-color-component-chips-icon-unchecked-neutral-v25-1-0: #c4cdd6;
+    --magritte-color-component-chips-icon-unchecked-accent-v25-1-0: #5fb0e6;
+    --magritte-color-component-chips-icon-checked-neutral-secondary-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-icon-state-unchecked-neutral-hovered-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-icon-state-checked-neutral-secondary-hovered-v25-1-0: #e6edf3;
+    --magritte-color-component-chips-icon-state-unchecked-accent-hovered-v25-1-0: #9bd4ff;
+    --magritte-color-component-chips-stroke-unchecked-neutral-secondary-v25-1-0: #2d333b;
+    --magritte-color-component-chips-stroke-checked-neutral-secondary-v25-1-0: #3a424c;
+    --magritte-color-component-chips-stroke-state-unchecked-neutral-secondary-hovered-v25-1-0: #3a424c;
+    --magritte-color-component-chips-stroke-state-checked-neutral-secondary-hovered-v25-1-0: #3a424c;
+    --magritte-color-component-checkable-background-unchecked-v25-1-0: #1c2128;
+    --magritte-color-component-checkable-background-state-unchecked-hovered-v25-1-0: #21262d;
+    --magritte-color-component-checkable-background-checked-v25-1-0: #2f81f7;
+    --magritte-color-component-checkable-stroke-unchecked-v25-1-0: #3a424c;
+    --magritte-color-component-checkable-stroke-state-unchecked-hovered-v25-1-0: #4a545f;
+    --magritte-color-component-checkable-icon-state-unchecked-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-checkable-card-background-unchecked-v25-1-0: #1c2128;
+    --magritte-color-component-checkable-card-background-state-unchecked-hovered-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-unchecked-tone-hovered-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-hovered-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-tone-hovered-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-stroke-unchecked-v25-1-0: #2d333b;
+    --magritte-color-component-checkable-card-stroke-state-unchecked-hovered-v25-1-0: #3a424c;
+    --magritte-color-component-segmented-background-content-v25-1-0: #1c2128;
+    --magritte-color-component-segmented-stroke-content-v25-1-0: #2d333b;
+    --magritte-color-component-segmented-item-background-selected-v25-1-0: #30363d;
+    --magritte-color-component-segmented-item-background-state-unselected-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-segmented-item-text-selected-v25-1-0: #e6edf3;
+    --magritte-color-component-segmented-item-text-unselected-v25-1-0: #8b949e;
+    --magritte-color-component-segmented-item-text-state-unselected-hovered-v25-1-0: #c4cdd6;
+    --magritte-color-component-segmented-item-icon-selected-v25-1-0: #e6edf3;
+    --magritte-color-component-segmented-item-icon-unselected-v25-1-0: #8b949e;
+    --magritte-color-component-segmented-item-icon-state-unselected-hovered-v25-1-0: #c4cdd6;
+    --magritte-color-component-switch-background-container-unchecked-v25-1-0: #3a424c;
+    --magritte-color-component-switch-background-state-container-unchecked-hovered-v25-1-0: #4a545f;
+    --magritte-color-component-button-background-state-neutral-tertiary-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-button-background-state-neutral-tertiary-pressed-v25-1-0: #3a424c;
+    --magritte-color-component-button-background-state-accent-tertiary-hovered-v25-1-0: #1f3550;
+    --magritte-color-component-button-background-state-accent-tertiary-pressed-v25-1-0: #24406b;
+    --magritte-color-component-button-background-state-positive-tertiary-hovered-v25-1-0: #16301f;
+    --magritte-color-component-button-background-state-positive-tertiary-pressed-v25-1-0: #1b3d28;
+    --magritte-color-component-button-background-state-negative-tertiary-hovered-v25-1-0: #3a231e;
+    --magritte-color-component-button-background-state-negative-tertiary-pressed-v25-1-0: #4a2c25;
+    --magritte-color-component-button-background-state-special-tertiary-hovered-v25-1-0: #241d33;
+    --magritte-color-component-button-background-state-special-tertiary-pressed-v25-1-0: #2d2440;
+    --magritte-color-component-button-background-positive-secondary-v25-1-0: #16301f;
+    --magritte-color-component-button-background-negative-secondary-v25-1-0: #3a231e;
+    --magritte-color-component-button-background-special-secondary-v25-1-0: #241d33;
+    --magritte-color-component-button-background-state-positive-secondary-hovered-v25-1-0: #1b3d28;
+    --magritte-color-component-button-background-state-positive-secondary-pressed-v25-1-0: #1b3d28;
+    --magritte-color-component-button-background-state-negative-secondary-hovered-v25-1-0: #4a2c25;
+    --magritte-color-component-button-background-state-negative-secondary-pressed-v25-1-0: #4a2c25;
+    --magritte-color-component-button-background-state-special-secondary-hovered-v25-1-0: #2d2440;
+    --magritte-color-component-button-background-state-special-secondary-pressed-v25-1-0: #2d2440;
+    --magritte-color-component-button-background-state-accent-secondary-pressed-v25-1-0: #24406b;
+    --magritte-color-component-button-background-state-neutral-disabled-v25-1-0: #21262d;
+    --magritte-color-component-button-background-state-accent-disabled-v25-1-0: #21262d;
+    --magritte-color-component-button-background-state-positive-disabled-v25-1-0: #21262d;
+    --magritte-color-component-button-background-state-negative-disabled-v25-1-0: #21262d;
+    --magritte-color-component-button-background-state-special-disabled-v25-1-0: #21262d;
+    --magritte-color-component-button-background-state-neutral-secondary-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-button-background-state-accent-secondary-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-button-background-state-positive-secondary-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-button-background-state-negative-secondary-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-button-background-state-special-secondary-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-button-text-positive-secondary-v25-1-0: #57d98a;
+    --magritte-color-component-button-text-positive-tertiary-v25-1-0: #57d98a;
+    --magritte-color-component-button-icon-positive-secondary-v25-1-0: #57d98a;
+    --magritte-color-component-button-icon-positive-tertiary-v25-1-0: #57d98a;
+    --magritte-color-component-button-text-negative-secondary-v25-1-0: #ff8a7a;
+    --magritte-color-component-button-text-negative-tertiary-v25-1-0: #ff8a7a;
+    --magritte-color-component-button-icon-negative-secondary-v25-1-0: #ff8a7a;
+    --magritte-color-component-button-icon-negative-tertiary-v25-1-0: #ff8a7a;
+    --magritte-color-component-button-text-special-secondary-v25-1-0: #c3a6f5;
+    --magritte-color-component-button-text-special-tertiary-v25-1-0: #c3a6f5;
+    --magritte-color-component-button-icon-special-secondary-v25-1-0: #c3a6f5;
+    --magritte-color-component-button-icon-special-tertiary-v25-1-0: #c3a6f5;
+
+    /* --- Elevation shadow colours (v25-1-0) --- hh's own night values; its day set haloes every raised surface with a blue-grey glow. */
+    --magritte-shadow-level-1-color-v25-1-0: #00000029;
+    --magritte-shadow-level-2-color-v25-1-0: #0000003d;
+    --magritte-shadow-level-3-color-v25-1-0: #00000052;
+
+    /* --- Remaining light STATE surfaces + strokes (v25-1-0) --- as v24-8-1 above. */
+    --magritte-color-stroke-state-phantom-hovered-v25-1-0: #3a424c;
+    --magritte-color-stroke-state-phantom-pressed-v25-1-0: #3a424c;
+    --magritte-color-background-state-body-hovered-v25-1-0: #14181d;
+    --magritte-color-background-state-body-pressed-v25-1-0: #14181d;
+    /* tinted surface states */
+    --magritte-color-background-state-accent-secondary-hovered-v25-1-0: #24406b;
+    --magritte-color-background-state-accent-secondary-pressed-v25-1-0: #24406b;
+    --magritte-color-background-state-positive-secondary-hovered-v25-1-0: #1b3d28;
+    --magritte-color-background-state-positive-secondary-pressed-v25-1-0: #1b3d28;
+    --magritte-color-background-state-negative-secondary-hovered-v25-1-0: #4a2c25;
+    --magritte-color-background-state-negative-secondary-pressed-v25-1-0: #4a2c25;
+    --magritte-color-background-state-warning-secondary-hovered-v25-1-0: #3f2f20;
+    --magritte-color-background-state-warning-secondary-pressed-v25-1-0: #3f2f20;
+    --magritte-color-background-state-special-secondary-hovered-v25-1-0: #2d2440;
+    --magritte-color-background-state-special-secondary-pressed-v25-1-0: #2d2440;
+    --magritte-color-background-state-dreamy-secondary-hovered-v25-1-0: #1b3c4a;
+    --magritte-color-background-state-dreamy-secondary-pressed-v25-1-0: #1b3c4a;
+    --magritte-color-background-state-lovely-secondary-hovered-v25-1-0: #48232d;
+    --magritte-color-background-state-lovely-secondary-pressed-v25-1-0: #48232d;
+    --magritte-color-background-state-vivid-secondary-hovered-v25-1-0: #3d3419;
+    --magritte-color-background-state-vivid-secondary-pressed-v25-1-0: #3d3419;
+    /* list rows / cells (menu + drop items) */
+    --magritte-color-component-cell-background-state-hovered-v25-1-0: #21262d;
+    --magritte-color-component-cell-background-state-pressed-v25-1-0: #2d333b;
+    /* dividers, progress track, carousel dots */
+    --magritte-color-component-divider-stroke-content-v25-1-0: #2d333b;
+    --magritte-color-component-progress-bar-background-content-v25-1-0: #2d333b;
+    --magritte-color-component-dot-pages-background-content-v25-1-0: #3a424c;
+    --magritte-color-component-dot-pages-foreground-content-v25-1-0: #e6edf3;
+    /* mobile bottom sheet */
+    --magritte-color-component-bottom-sheet-background-content-v25-1-0: #1c2128;
+    /* badges */
+    --magritte-color-component-badge-background-neutral-v25-1-0: #21262d;
+    --magritte-color-component-badge-background-positive-v25-1-0: #16301f;
+    --magritte-color-component-badge-background-state-neutral-disabled-v25-1-0: #21262d;
+    --magritte-color-component-badge-background-state-accent-disabled-v25-1-0: #21262d;
+    --magritte-color-component-badge-background-state-positive-disabled-v25-1-0: #21262d;
+    --magritte-color-component-badge-background-state-attention-disabled-v25-1-0: #21262d;
+    /* tabs component (pill variant) */
+    --magritte-color-component-tabs-background-unselected-v25-1-0: #21262d;
+    --magritte-color-component-tabs-background-state-unselected-hovered-v25-1-0: #2d333b;
+    --magritte-color-component-tabs-background-state-unselected-pressed-v25-1-0: #2d333b;
+    --magritte-color-component-tabs-background-state-unselected-focused-v25-1-0: #2d333b;
+    /* pagination */
+    --magritte-color-component-number-pages-background-content-v25-1-0: #14181d;
+    --magritte-color-component-number-pages-stroke-content-v25-1-0: #2d333b;
+    --magritte-color-component-number-pages-item-background-selected-v25-1-0: #30363d;
+    --magritte-color-component-number-pages-item-background-state-unselected-hovered-v25-1-0: #21262d;
+    --magritte-color-component-number-pages-item-background-state-unselected-pressed-v25-1-0: #2d333b;
+    /* inputs: hovered / loading / disabled strokes and fills */
+    --magritte-color-component-input-stroke-state-field-hovered-v25-1-0: #3a424c;
+    --magritte-color-component-input-stroke-state-field-loading-v25-1-0: #3a424c;
+    --magritte-color-component-input-stroke-state-field-disabled-v25-1-0: #2d333b;
+    --magritte-color-component-input-background-state-field-loading-v25-1-0: #21262d;
+    --magritte-color-component-input-counter-background-content-v25-1-0: #21262d;
+    --magritte-color-component-input-counter-background-state-content-disabled-v25-1-0: #21262d;
+    --magritte-color-component-input-chips-background-state-neutral-disable-v25-1-0: #21262d;
+    /* inputs: only the state tokens that reach pixels — SVG icon `color`, box-shadow strokes, light autofill fills; the state TEXT tokens are all repainted by the element ink rules. Chevron/grip are the tertiary step, disabled chevron one below. */
+    --magritte-color-component-input-background-state-field-autofilled-v25-1-0: #222d3d;
+    --magritte-color-component-input-icon-chevron-v25-1-0: #6e7681;
+    --magritte-color-component-input-icon-grip-v25-1-0: #6e7681;
+    --magritte-color-component-input-icon-state-content-focused-v25-1-0: #e6edf3;
+    --magritte-color-component-input-icon-state-content-applied-v25-1-0: #e6edf3;
+    --magritte-color-component-input-icon-state-content-hovered-v25-1-0: #8b949e;
+    --magritte-color-component-input-icon-state-content-invalid-v25-1-0: #8b949e;
+    --magritte-color-component-input-icon-state-content-disabled-v25-1-0: #6e7681;
+    --magritte-color-component-input-icon-state-chevron-focused-v25-1-0: #e6edf3;
+    --magritte-color-component-input-icon-state-chevron-hovered-v25-1-0: #8b949e;
+    --magritte-color-component-input-icon-state-chevron-invalid-v25-1-0: #6e7681;
+    --magritte-color-component-input-icon-state-chevron-disabled-v25-1-0: #4a545f;
+    --magritte-color-component-input-stroke-state-field-applied-v25-1-0: #c4cdd6;
+    /* chips / checkables / segmented: pressed + disabled states */
+    --magritte-color-component-chips-stroke-state-unchecked-neutral-secondary-pressed-v25-1-0: #3a424c;
+    --magritte-color-component-chips-stroke-state-unchecked-neutral-secondary-disabled-v25-1-0: #2d333b;
+    --magritte-color-component-checkable-background-state-unchecked-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-checkable-background-state-checked-disabled-v25-1-0: #30363d;
+    --magritte-color-component-checkable-stroke-state-unchecked-disabled-v25-1-0: #2d333b;
+    --magritte-color-component-checkable-stroke-state-checked-disabled-v25-1-0: #3a424c;
+    --magritte-color-component-checkable-card-background-state-unchecked-pressed-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-unchecked-tone-pressed-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-pressed-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-tone-pressed-v25-1-0: #21262d;
+    --magritte-color-component-checkable-card-background-state-unchecked-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-checkable-card-background-state-checked-disabled-v25-1-0: #1c2128;
+    --magritte-color-component-checkable-card-stroke-state-unchecked-pressed-v25-1-0: #3a424c;
+    --magritte-color-component-checkable-card-stroke-state-unchecked-disabled-v25-1-0: #2d333b;
+    --magritte-color-component-segmented-item-background-state-unselected-pressed-v25-1-0: #2d333b;
+    --magritte-color-component-switch-background-state-container-unchecked-pressed-v25-1-0: #4a545f;
+
+    /* --- Magritte v26-0-2 (current live suffix) --- Probe the live suffix FIRST on every patrol: the set re-versions and the button component migrates first, so a stale suffix means #fff surfaces and #000 text. Older suffixes stay declared — one that drops out of :root can come back. */
+    --magritte-color-background-primary-v26-0-2: #14181d;
+    --magritte-color-background-body-v26-0-2: #14181d;
+    --magritte-color-background-secondary-v26-0-2: #1c2128;
+    --magritte-color-background-tertiary-v26-0-2: #21262d;
+    --magritte-color-background-state-primary-hovered-v26-0-2: #14181d;
+    --magritte-color-background-state-primary-pressed-v26-0-2: #14181d;
+    --magritte-color-background-state-secondary-hovered-v26-0-2: #21262d;
+    --magritte-color-background-state-secondary-pressed-v26-0-2: #2d333b;
+    --magritte-color-background-state-tertiary-hovered-v26-0-2: #2d333b;
+    --magritte-color-background-state-tertiary-pressed-v26-0-2: #2d333b;
+    --magritte-color-background-accent-secondary-v26-0-2: #1f3550;
+    --magritte-color-background-positive-secondary-v26-0-2: #16301f;
+    --magritte-color-background-negative-secondary-v26-0-2: #3a231e;
+    --magritte-color-background-warning-secondary-v26-0-2: #33261a;
+    --magritte-color-background-special-secondary-v26-0-2: #241d33;
+    --magritte-color-background-dreamy-secondary-v26-0-2: #16303c;
+    --magritte-color-background-lovely-secondary-v26-0-2: #3a1c24;
+    --magritte-color-background-vivid-secondary-v26-0-2: #332c14;
+    --magritte-color-text-primary-v26-0-2: #e6edf3;
+    --magritte-color-text-secondary-v26-0-2: #8b949e;
+    --magritte-color-text-dense-v26-0-2: #c4cdd6;
+    --magritte-color-text-accent-v26-0-2: #5fb0e6;
+    --magritte-color-text-accent-secondary-v26-0-2: #5fb0e6;
+    --magritte-color-text-state-primary-hovered-v26-0-2: #ffffff;
+    --magritte-color-text-state-primary-pressed-v26-0-2: #e6edf3;
+    --magritte-color-icon-primary-v26-0-2: #c4cdd6;
+    --magritte-color-icon-secondary-v26-0-2: #8b949e;
+    --magritte-color-icon-accent-v26-0-2: #5fb0e6;
+    --magritte-color-icon-accent-secondary-v26-0-2: #5fb0e6;
+    --magritte-color-icon-state-primary-hovered-v26-0-2: #e6edf3;
+    --magritte-color-icon-state-primary-pressed-v26-0-2: #ffffff;
+    --magritte-color-icon-state-secondary-hovered-v26-0-2: #c4cdd6;
+    --magritte-color-stroke-neutral-v26-0-2: #2d333b;
+    --magritte-color-stroke-neutral-heavy-v26-0-2: #3a424c;
+    --magritte-color-stroke-phantom-v26-0-2: #2d333b;
+    --magritte-color-stroke-state-neutral-hovered-v26-0-2: #3a424c;
+    --magritte-color-stroke-state-neutral-pressed-v26-0-2: #3a424c;
+    --magritte-color-component-drop-background-content-v26-0-2: #1c2128;
+    --magritte-color-component-modal-background-content-v26-0-2: #1c2128;
+    --magritte-color-component-input-background-field-v26-0-2: #1c2128;
+    --magritte-color-component-input-background-state-field-hovered-v26-0-2: #1c2128;
+    --magritte-color-component-input-background-state-field-focused-v26-0-2: #1c2128;
+    --magritte-color-component-input-background-state-field-invalid-v26-0-2: #1c2128;
+    --magritte-color-component-input-background-state-field-disabled-v26-0-2: #181d23;
+    --magritte-color-component-input-text-content-v26-0-2: #e6edf3;
+    --magritte-color-component-input-text-label-v26-0-2: #8b949e;
+    --magritte-color-component-input-text-placeholder-v26-0-2: #8b949e;
+    --magritte-color-component-input-text-postfix-v26-0-2: #8b949e;
+    --magritte-color-component-input-icon-content-v26-0-2: #8b949e;
+    --magritte-color-component-input-stroke-field-v26-0-2: #2d333b;
+    --magritte-color-component-button-background-neutral-v26-0-2: #30363d;
+    --magritte-color-component-button-background-neutral-secondary-v26-0-2: #21262d;
+    --magritte-color-component-button-background-accent-v26-0-2: #2f81f7;
+    --magritte-color-component-button-background-accent-secondary-v26-0-2: #1f3550;
+    --magritte-color-component-button-background-state-neutral-hovered-v26-0-2: #3a424c;
+    --magritte-color-component-button-background-state-neutral-pressed-v26-0-2: #3a424c;
+    --magritte-color-component-button-background-state-neutral-secondary-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-button-background-state-neutral-secondary-pressed-v26-0-2: #2d333b;
+    --magritte-color-component-button-background-state-accent-hovered-v26-0-2: #4c9bff;
+    --magritte-color-component-button-background-state-accent-pressed-v26-0-2: #4c9bff;
+    --magritte-color-component-button-background-state-accent-secondary-hovered-v26-0-2: #24406040;
+    --magritte-color-component-button-text-neutral-secondary-v26-0-2: #e6edf3;
+    --magritte-color-component-button-text-neutral-tertiary-v26-0-2: #c4cdd6;
+    --magritte-color-component-button-text-accent-secondary-v26-0-2: #5fb0e6;
+    --magritte-color-component-button-text-accent-tertiary-v26-0-2: #5fb0e6;
+    --magritte-color-component-button-icon-neutral-secondary-v26-0-2: #e6edf3;
+    --magritte-color-component-button-icon-neutral-tertiary-v26-0-2: #c4cdd6;
+    --magritte-color-component-button-icon-accent-secondary-v26-0-2: #5fb0e6;
+    --magritte-color-component-button-icon-accent-tertiary-v26-0-2: #5fb0e6;
+    --magritte-color-component-tag-background-neutral-v26-0-2: #21262d;
+    --magritte-color-component-tag-background-accent-v26-0-2: #1f3550;
+    --magritte-color-component-tag-background-positive-v26-0-2: #16301f;
+    --magritte-color-component-tag-background-negative-v26-0-2: #3a231e;
+    --magritte-color-component-tag-background-warning-v26-0-2: #33261a;
+    --magritte-color-component-tag-background-special-v26-0-2: #241d33;
+    --magritte-color-component-tag-background-on-surface-neutral-v26-0-2: #21262d;
+    --magritte-color-component-tag-background-on-surface-accent-v26-0-2: #1f3550;
+    --magritte-color-component-tag-background-on-surface-positive-v26-0-2: #16301f;
+    --magritte-color-component-tag-background-on-surface-negative-v26-0-2: #3a231e;
+    --magritte-color-component-tag-background-on-surface-warning-v26-0-2: #33261a;
+    --magritte-color-component-tag-background-on-surface-special-v26-0-2: #241d33;
+    --magritte-color-component-chips-background-unchecked-neutral-v26-0-2: #21262d;
+    --magritte-color-component-chips-background-unchecked-neutral-secondary-v26-0-2: #21262d;
+    --magritte-color-component-chips-background-unchecked-accent-v26-0-2: #1f3550;
+    --magritte-color-component-chips-background-checked-neutral-v26-0-2: #1f3550;
+    --magritte-color-component-chips-background-checked-neutral-secondary-v26-0-2: #21262d;
+    --magritte-color-component-chips-background-checked-accent-v26-0-2: #2f81f7;
+    --magritte-color-component-chips-background-state-unchecked-neutral-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-chips-background-state-unchecked-neutral-secondary-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-chips-background-state-unchecked-accent-hovered-v26-0-2: #24406b;
+    --magritte-color-component-chips-background-state-checked-neutral-hovered-v26-0-2: #24406b;
+    --magritte-color-component-chips-background-state-checked-neutral-secondary-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-chips-text-unchecked-neutral-v26-0-2: #c4cdd6;
+    --magritte-color-component-chips-text-unchecked-neutral-secondary-v26-0-2: #c4cdd6;
+    --magritte-color-component-chips-text-unchecked-accent-v26-0-2: #5fb0e6;
+    --magritte-color-component-chips-text-checked-neutral-secondary-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-text-state-unchecked-neutral-hovered-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-text-state-unchecked-neutral-secondary-hovered-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-text-state-checked-neutral-secondary-hovered-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-text-state-unchecked-accent-hovered-v26-0-2: #9bd4ff;
+    --magritte-color-component-chips-icon-unchecked-neutral-v26-0-2: #c4cdd6;
+    --magritte-color-component-chips-icon-unchecked-accent-v26-0-2: #5fb0e6;
+    --magritte-color-component-chips-icon-checked-neutral-secondary-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-icon-state-unchecked-neutral-hovered-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-icon-state-checked-neutral-secondary-hovered-v26-0-2: #e6edf3;
+    --magritte-color-component-chips-icon-state-unchecked-accent-hovered-v26-0-2: #9bd4ff;
+    --magritte-color-component-chips-stroke-unchecked-neutral-secondary-v26-0-2: #2d333b;
+    --magritte-color-component-chips-stroke-checked-neutral-secondary-v26-0-2: #3a424c;
+    --magritte-color-component-chips-stroke-state-unchecked-neutral-secondary-hovered-v26-0-2: #3a424c;
+    --magritte-color-component-chips-stroke-state-checked-neutral-secondary-hovered-v26-0-2: #3a424c;
+    --magritte-color-component-checkable-background-unchecked-v26-0-2: #1c2128;
+    --magritte-color-component-checkable-background-state-unchecked-hovered-v26-0-2: #21262d;
+    --magritte-color-component-checkable-background-checked-v26-0-2: #2f81f7;
+    --magritte-color-component-checkable-stroke-unchecked-v26-0-2: #3a424c;
+    --magritte-color-component-checkable-stroke-state-unchecked-hovered-v26-0-2: #4a545f;
+    --magritte-color-component-checkable-icon-state-unchecked-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-checkable-card-background-unchecked-v26-0-2: #1c2128;
+    --magritte-color-component-checkable-card-background-state-unchecked-hovered-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-unchecked-tone-hovered-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-hovered-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-tone-hovered-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-stroke-unchecked-v26-0-2: #2d333b;
+    --magritte-color-component-checkable-card-stroke-state-unchecked-hovered-v26-0-2: #3a424c;
+    --magritte-color-component-segmented-background-content-v26-0-2: #1c2128;
+    --magritte-color-component-segmented-stroke-content-v26-0-2: #2d333b;
+    --magritte-color-component-segmented-item-background-selected-v26-0-2: #30363d;
+    --magritte-color-component-segmented-item-background-state-unselected-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-segmented-item-text-selected-v26-0-2: #e6edf3;
+    --magritte-color-component-segmented-item-text-unselected-v26-0-2: #8b949e;
+    --magritte-color-component-segmented-item-text-state-unselected-hovered-v26-0-2: #c4cdd6;
+    --magritte-color-component-segmented-item-icon-selected-v26-0-2: #e6edf3;
+    --magritte-color-component-segmented-item-icon-unselected-v26-0-2: #8b949e;
+    --magritte-color-component-segmented-item-icon-state-unselected-hovered-v26-0-2: #c4cdd6;
+    --magritte-color-component-switch-background-container-unchecked-v26-0-2: #3a424c;
+    --magritte-color-component-switch-background-state-container-unchecked-hovered-v26-0-2: #4a545f;
+    --magritte-color-component-button-background-state-neutral-tertiary-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-button-background-state-neutral-tertiary-pressed-v26-0-2: #3a424c;
+    --magritte-color-component-button-background-state-accent-tertiary-hovered-v26-0-2: #1f3550;
+    --magritte-color-component-button-background-state-accent-tertiary-pressed-v26-0-2: #24406b;
+    --magritte-color-component-button-background-state-positive-tertiary-hovered-v26-0-2: #16301f;
+    --magritte-color-component-button-background-state-positive-tertiary-pressed-v26-0-2: #1b3d28;
+    --magritte-color-component-button-background-state-negative-tertiary-hovered-v26-0-2: #3a231e;
+    --magritte-color-component-button-background-state-negative-tertiary-pressed-v26-0-2: #4a2c25;
+    --magritte-color-component-button-background-state-special-tertiary-hovered-v26-0-2: #241d33;
+    --magritte-color-component-button-background-state-special-tertiary-pressed-v26-0-2: #2d2440;
+    --magritte-color-component-button-background-positive-secondary-v26-0-2: #16301f;
+    --magritte-color-component-button-background-negative-secondary-v26-0-2: #3a231e;
+    --magritte-color-component-button-background-special-secondary-v26-0-2: #241d33;
+    --magritte-color-component-button-background-state-positive-secondary-hovered-v26-0-2: #1b3d28;
+    --magritte-color-component-button-background-state-positive-secondary-pressed-v26-0-2: #1b3d28;
+    --magritte-color-component-button-background-state-negative-secondary-hovered-v26-0-2: #4a2c25;
+    --magritte-color-component-button-background-state-negative-secondary-pressed-v26-0-2: #4a2c25;
+    --magritte-color-component-button-background-state-special-secondary-hovered-v26-0-2: #2d2440;
+    --magritte-color-component-button-background-state-special-secondary-pressed-v26-0-2: #2d2440;
+    --magritte-color-component-button-background-state-accent-secondary-pressed-v26-0-2: #24406b;
+    --magritte-color-component-button-background-state-neutral-disabled-v26-0-2: #21262d;
+    --magritte-color-component-button-background-state-accent-disabled-v26-0-2: #21262d;
+    --magritte-color-component-button-background-state-positive-disabled-v26-0-2: #21262d;
+    --magritte-color-component-button-background-state-negative-disabled-v26-0-2: #21262d;
+    --magritte-color-component-button-background-state-special-disabled-v26-0-2: #21262d;
+    --magritte-color-component-button-background-state-neutral-secondary-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-button-background-state-accent-secondary-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-button-background-state-positive-secondary-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-button-background-state-negative-secondary-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-button-background-state-special-secondary-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-button-text-positive-secondary-v26-0-2: #57d98a;
+    --magritte-color-component-button-text-positive-tertiary-v26-0-2: #57d98a;
+    --magritte-color-component-button-icon-positive-secondary-v26-0-2: #57d98a;
+    --magritte-color-component-button-icon-positive-tertiary-v26-0-2: #57d98a;
+    --magritte-color-component-button-text-negative-secondary-v26-0-2: #ff8a7a;
+    --magritte-color-component-button-text-negative-tertiary-v26-0-2: #ff8a7a;
+    --magritte-color-component-button-icon-negative-secondary-v26-0-2: #ff8a7a;
+    --magritte-color-component-button-icon-negative-tertiary-v26-0-2: #ff8a7a;
+    --magritte-color-component-button-text-special-secondary-v26-0-2: #c3a6f5;
+    --magritte-color-component-button-text-special-tertiary-v26-0-2: #c3a6f5;
+    --magritte-color-component-button-icon-special-secondary-v26-0-2: #c3a6f5;
+    --magritte-color-component-button-icon-special-tertiary-v26-0-2: #c3a6f5;
+
+    /* --- Elevation shadow colours (v25-1-0) --- hh's own night values; its day set haloes every raised surface with a blue-grey glow. */
+    --magritte-shadow-level-1-color-v26-0-2: #00000029;
+    --magritte-shadow-level-2-color-v26-0-2: #0000003d;
+    --magritte-shadow-level-3-color-v26-0-2: #00000052;
+
+    /* --- Remaining light STATE surfaces + strokes (v25-1-0) --- as v24-8-1 above. */
+    --magritte-color-stroke-state-phantom-hovered-v26-0-2: #3a424c;
+    --magritte-color-stroke-state-phantom-pressed-v26-0-2: #3a424c;
+    --magritte-color-background-state-body-hovered-v26-0-2: #14181d;
+    --magritte-color-background-state-body-pressed-v26-0-2: #14181d;
+    /* tinted surface states */
+    --magritte-color-background-state-accent-secondary-hovered-v26-0-2: #24406b;
+    --magritte-color-background-state-accent-secondary-pressed-v26-0-2: #24406b;
+    --magritte-color-background-state-positive-secondary-hovered-v26-0-2: #1b3d28;
+    --magritte-color-background-state-positive-secondary-pressed-v26-0-2: #1b3d28;
+    --magritte-color-background-state-negative-secondary-hovered-v26-0-2: #4a2c25;
+    --magritte-color-background-state-negative-secondary-pressed-v26-0-2: #4a2c25;
+    --magritte-color-background-state-warning-secondary-hovered-v26-0-2: #3f2f20;
+    --magritte-color-background-state-warning-secondary-pressed-v26-0-2: #3f2f20;
+    --magritte-color-background-state-special-secondary-hovered-v26-0-2: #2d2440;
+    --magritte-color-background-state-special-secondary-pressed-v26-0-2: #2d2440;
+    --magritte-color-background-state-dreamy-secondary-hovered-v26-0-2: #1b3c4a;
+    --magritte-color-background-state-dreamy-secondary-pressed-v26-0-2: #1b3c4a;
+    --magritte-color-background-state-lovely-secondary-hovered-v26-0-2: #48232d;
+    --magritte-color-background-state-lovely-secondary-pressed-v26-0-2: #48232d;
+    --magritte-color-background-state-vivid-secondary-hovered-v26-0-2: #3d3419;
+    --magritte-color-background-state-vivid-secondary-pressed-v26-0-2: #3d3419;
+    /* list rows / cells (menu + drop items) */
+    --magritte-color-component-cell-background-state-hovered-v26-0-2: #21262d;
+    --magritte-color-component-cell-background-state-pressed-v26-0-2: #2d333b;
+    /* dividers, progress track, carousel dots */
+    --magritte-color-component-divider-stroke-content-v26-0-2: #2d333b;
+    --magritte-color-component-progress-bar-background-content-v26-0-2: #2d333b;
+    --magritte-color-component-dot-pages-background-content-v26-0-2: #3a424c;
+    --magritte-color-component-dot-pages-foreground-content-v26-0-2: #e6edf3;
+    /* mobile bottom sheet */
+    --magritte-color-component-bottom-sheet-background-content-v26-0-2: #1c2128;
+    /* badges */
+    --magritte-color-component-badge-background-neutral-v26-0-2: #21262d;
+    --magritte-color-component-badge-background-positive-v26-0-2: #16301f;
+    --magritte-color-component-badge-background-state-neutral-disabled-v26-0-2: #21262d;
+    --magritte-color-component-badge-background-state-accent-disabled-v26-0-2: #21262d;
+    --magritte-color-component-badge-background-state-positive-disabled-v26-0-2: #21262d;
+    --magritte-color-component-badge-background-state-attention-disabled-v26-0-2: #21262d;
+    /* tabs component (pill variant) */
+    --magritte-color-component-tabs-background-unselected-v26-0-2: #21262d;
+    --magritte-color-component-tabs-background-state-unselected-hovered-v26-0-2: #2d333b;
+    --magritte-color-component-tabs-background-state-unselected-pressed-v26-0-2: #2d333b;
+    --magritte-color-component-tabs-background-state-unselected-focused-v26-0-2: #2d333b;
+    /* pagination */
+    --magritte-color-component-number-pages-background-content-v26-0-2: #14181d;
+    --magritte-color-component-number-pages-stroke-content-v26-0-2: #2d333b;
+    --magritte-color-component-number-pages-item-background-selected-v26-0-2: #30363d;
+    --magritte-color-component-number-pages-item-background-state-unselected-hovered-v26-0-2: #21262d;
+    --magritte-color-component-number-pages-item-background-state-unselected-pressed-v26-0-2: #2d333b;
+    /* inputs: hovered / loading / disabled strokes and fills */
+    --magritte-color-component-input-stroke-state-field-hovered-v26-0-2: #3a424c;
+    --magritte-color-component-input-stroke-state-field-loading-v26-0-2: #3a424c;
+    --magritte-color-component-input-stroke-state-field-disabled-v26-0-2: #2d333b;
+    --magritte-color-component-input-background-state-field-loading-v26-0-2: #21262d;
+    --magritte-color-component-input-counter-background-content-v26-0-2: #21262d;
+    --magritte-color-component-input-counter-background-state-content-disabled-v26-0-2: #21262d;
+    --magritte-color-component-input-chips-background-state-neutral-disable-v26-0-2: #21262d;
+    /* inputs: only the state tokens that reach pixels — SVG icon `color`, box-shadow strokes, light autofill fills; the state TEXT tokens are all repainted by the element ink rules. Chevron/grip are the tertiary step, disabled chevron one below. */
+    --magritte-color-component-input-background-state-field-autofilled-v26-0-2: #222d3d;
+    --magritte-color-component-input-icon-chevron-v26-0-2: #6e7681;
+    --magritte-color-component-input-icon-grip-v26-0-2: #6e7681;
+    --magritte-color-component-input-icon-state-content-focused-v26-0-2: #e6edf3;
+    --magritte-color-component-input-icon-state-content-applied-v26-0-2: #e6edf3;
+    --magritte-color-component-input-icon-state-content-hovered-v26-0-2: #8b949e;
+    --magritte-color-component-input-icon-state-content-invalid-v26-0-2: #8b949e;
+    --magritte-color-component-input-icon-state-content-disabled-v26-0-2: #6e7681;
+    --magritte-color-component-input-icon-state-chevron-focused-v26-0-2: #e6edf3;
+    --magritte-color-component-input-icon-state-chevron-hovered-v26-0-2: #8b949e;
+    --magritte-color-component-input-icon-state-chevron-invalid-v26-0-2: #6e7681;
+    --magritte-color-component-input-icon-state-chevron-disabled-v26-0-2: #4a545f;
+    --magritte-color-component-input-stroke-state-field-applied-v26-0-2: #c4cdd6;
+    /* chips / checkables / segmented: pressed + disabled states */
+    --magritte-color-component-chips-stroke-state-unchecked-neutral-secondary-pressed-v26-0-2: #3a424c;
+    --magritte-color-component-chips-stroke-state-unchecked-neutral-secondary-disabled-v26-0-2: #2d333b;
+    --magritte-color-component-checkable-background-state-unchecked-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-checkable-background-state-checked-disabled-v26-0-2: #30363d;
+    --magritte-color-component-checkable-stroke-state-unchecked-disabled-v26-0-2: #2d333b;
+    --magritte-color-component-checkable-stroke-state-checked-disabled-v26-0-2: #3a424c;
+    --magritte-color-component-checkable-card-background-state-unchecked-pressed-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-unchecked-tone-pressed-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-pressed-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-checked-tone-pressed-v26-0-2: #21262d;
+    --magritte-color-component-checkable-card-background-state-unchecked-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-checkable-card-background-state-checked-disabled-v26-0-2: #1c2128;
+    --magritte-color-component-checkable-card-stroke-state-unchecked-pressed-v26-0-2: #3a424c;
+    --magritte-color-component-checkable-card-stroke-state-unchecked-disabled-v26-0-2: #2d333b;
+    --magritte-color-component-segmented-item-background-state-unselected-pressed-v26-0-2: #2d333b;
+    --magritte-color-component-switch-background-state-container-unchecked-pressed-v26-0-2: #4a545f;
 
     /* --- Magritte v24-7-1 (mentors-front.hh.ru micro-frontend; app-local set) --- */
     --magritte-color-background-primary-v24-7-1: #14181d;
@@ -2164,6 +2718,11 @@
   /* the vacancy card (native 24px radius + light border) and the employer page sit on hh's white page, which is the only paint under their transparent sections */
   .vacancy-branded-description-content-wrapper, .branded-employer-page-rendered {
     background-color: #ffffff !important; }
+  /* tokens cross the scope boundary: hh's search-term `.highlighted` fill inside a branded description takes the token, so it needs the native light value */
+  .vacancy-branded-description, .branded-employer-page-rendered {
+    --magritte-color-background-vivid-secondary-v25-0-1: #fdf4d7;
+    --magritte-color-background-vivid-secondary-v25-1-0: #fdf4d7;
+    --magritte-color-background-vivid-secondary-v26-0-2: #fdf4d7; }
   /* in the content column, employer sections run edge-to-edge; the two offset shadows are a side margin that takes no layout space and stays clear of the hh blocks directly above and below */
   .bloko-column > .branded-employer-page-rendered {
     border-radius: 24px !important; box-shadow: -24px 0 0 #ffffff, 24px 0 0 #ffffff !important; }
@@ -2197,7 +2756,8 @@
   label[class*="magritte-chip___"] > input:checked + [class*="magritte-content___"] [class*="magritte-text"] {
     color: #ffffff !important; }
   /* the chip surface rules move the surface onto the button and take the native hover with it. One arm per state so checked still reads checked. Anchored on `button`: the sheet's label-chips carry their own. */
-  button[class*="magritte-chip___"]:not([class*="checked"]):hover {
+  button[class*="magritte-chip___"]:not([class*="checked"]):hover,
+  a[class*="magritte-chip___"]:not([class*="checked"]):hover {
     background-color: #2d333b !important; }
   button[class*="magritte-chip___"][class*="checked"]:hover {
     background-color: #24406b !important; }
@@ -2341,16 +2901,32 @@
   /* Only `magritte-card-hover-enabled` cards answer the pointer natively; the static vacancy/employer info cards must not. */
   [class*="magritte-card-hover-enabled"]:hover, [data-qa="vacancy-serp__vacancy"]:hover {
     background-color: #21262d !important; }
+  /* `style-transparent` cards sit on a parent that carries the fill and a background-image illustration (/services slider). Ties the hover arm at 0-2-0, so stay below it. */
+  [class*="magritte-card"][class*="magritte-card-style-transparent"] {
+    background-color: transparent !important; }
+  /* the reviews micro-frontend's cards define `--magritte-card-bg` but never paint it: text on the page ground */
+  .EmployerReviewsFront-ReactRoot [class*="magritte-card"] {
+    background-color: transparent !important; }
+  /* square, natively unfilled boxes inside hover-enabled cards (the SERP logo slot around a round logo, the resume card body): the `serp-item` / `-card-` arms above claim them, a slab once the card takes its hover tone. Ties those arms at 0-1-0, so stay below them. */
+  [class*="vacancy-serp-item-body__logo"], img[class*="vacancy-serp-item-logo"],
+  [class*="resume-card-content--"] {
+    background-color: transparent !important; }
+  /* mobile burger panel: a `style-constant` card over the blurred scrim, which itself reads as #1c2128; the square inner `mobile-screen-card` would cut its rounded bottom. Ties the `-card-` arm at 0-1-0, so stay below it. */
+  [class*="mobile-screen-overlay"] > [class*="magritte-card"] {
+    background-color: #0d1117 !important; }
+  [class*="mobile-screen-card"] {
+    background-color: transparent !important; }
   /* per-card loading veil: a full-size opacity-.5 ::after. Base value so it reads as a dim, the site's intent. */
   [class*="search-loading-container"] [class*="loading-target"]::after {
     background-color: #14181d !important; }
 
   /* ---- Employer page chrome ---- */
+  /* both take the body colour natively: the header and tab strip read as page, closed off by the tab strip's rounded bottom border */
   [class*="with-top-image"], [class*="employer-tabs-wrapper"] {
-    background-color: #1c2128 !important; border-color: #2d333b !important; }
-  /* hardcoded white panel; text already maps grey */
+    background-color: #14181d !important; border-color: #2d333b !important; }
+  /* the site paints each widget with the body colour and no padding, so it reads as page, not as a card */
   [class*="employer-constructor-widget"] {
-    background-color: #1c2128 !important; border-color: #2d333b !important; }
+    background-color: #14181d !important; border-color: #2d333b !important; }
   /* match the base wrapper only — `branded-snippet-picture--` / `-logo--` never contain the double dash. Brand colour arrives inline or as a gradient background-IMAGE. */
   [class*="branded-snippet--"] {
     background-color: #1c2128 !important; background-image: none !important; }
@@ -2513,8 +3089,11 @@
   /* the pill radius lives on that inner span (50vh; 12px on `_secondary`), the button and its wrapper are square */
   div[class*="magritte-chip-wrapper"], div[class*="magritte-chips-and-input"],
   label[class*="magritte-chip___"] { background-color: transparent !important; }
-  button[class*="magritte-chip___"] { border-radius: 50vh !important; }
-  button[class*="magritte-chip___"][class*="magritte-chip_secondary"] { border-radius: 12px !important; }
+  button[class*="magritte-chip___"], a[class*="magritte-chip___"] { border-radius: 50vh !important; }
+  button[class*="magritte-chip___"][class*="magritte-chip_secondary"],
+  a[class*="magritte-chip___"][class*="magritte-chip_secondary"] { border-radius: 12px !important; }
+  /* a link chip labels like its button siblings; the link arms would paint it accent */
+  a[class*="magritte-chip___"] span:not(.metro-point) { color: #e6edf3 !important; }
   /* The mobile sheet's RADIO chips are the opposite shape: the <label> is transparent and that SAME inner span IS the pill, with state on a sibling `input:checked` and never a class. `>` lifts the resting arm to 0-2-1 so the `:checked` arm can follow. Both must stay anchored on `label[class*="magritte-chip___"] >` — `input:checked + content` alone also matches the /account/login role CARD. */
   label[class*="magritte-chip___"] > [class*="magritte-content___"] {
     background-color: #21262d !important; }
@@ -2589,6 +3168,9 @@
   [data-qa="trigger-root"], [data-qa^="filter-select-trigger"] {
     background-color: #1c2128 !important; color: #e6edf3 !important;
     border-color: #2d333b !important; }
+  /* the root is a square layout column, and the xsmall trigger is a text-only sort control: both are unfilled; only the field-sized trigger carries the input fill. Ties the arm above at 0-1-0, so stay below it. */
+  [class*="magritte-trigger-root"], [class*="magritte-trigger"][class*="magritte-xsmall"] {
+    background-color: transparent !important; }
   /* the open select / dropdown menu surface (portaled; skip the invisible base/container/border wrappers) */
   [class*="magritte-drop___"], [class*="magritte-select-drop"],
   [class*="magritte-menu"] {
@@ -2599,6 +3181,9 @@
   /* `magritte-modal-overlay` is the SCRIM, not a panel; the prefix match above would make it opaque. Keep hh's dark translucent shape. Ties that rule at 0-1-0, so stay below it. */
   [class*="magritte-modal-overlay"] {
     background-color: rgba(13, 17, 23, 0.72) !important; }
+  /* a drop's positioning base also carries role=dialog: a square box exactly under the rounded `magritte-drop___` panel. Ties the dialog arm at 0-2-0, so stay below it. */
+  [role="dialog"][class*="magritte-drop-base"] {
+    background-color: transparent !important; }
   [class*="magritte-modal"] [class*="magritte-modal-close"] svg,
   [class*="magritte-modal"] [class*="magritte-modal-close"] svg path {
     color: #c4cdd6 !important; fill: currentColor !important; }
@@ -2808,6 +3393,11 @@
   [class*="qr-code--"] [class*="magritte-card"],
   [class*="footer-app-banner-redesign-qr--"] [class*="magritte-card"] {
     background-color: #ffffff !important; }
+  /* in-house vacancy banners use a `style-contrast` button: a white plate one step above the #f1f4f9 card. The contrast tokens stay unremapped because the site's dark cookie bar and tooltips use the same white button. */
+  [class*="banner-place"] [class*="magritte-button_style-contrast"] [class*="magritte-button-view"] {
+    background-color: #2d333b !important; }
+  [class*="banner-place"] [class*="magritte-button_style-contrast"] [class*="magritte-button__"] {
+    color: #e6edf3 !important; }
 
   /* ---- "Vacancies on map" button (shipped light) ---- */
   [class*="map-button"] {
@@ -2850,9 +3440,12 @@
     background-color: #14181d !important; }
 
   /* ---- Blog / articles ---- (1) the cms-aside label is a dark #333 on a tag our typography never matches, so the text has to be forced light */
-  [class*="cms-aside"], [class*="cms-album__placeholder"], [class*="cms-album__frame"] {
+  /* only the base `cms-aside` is a padded panel; the `cms-aside__wrapper` quote block and its parts are bare */
+  .cms-aside, [class*="cms-album__placeholder"], [class*="cms-album__frame"] {
     background-color: #1c2128 !important; border-color: #2d333b !important; }
   [class*="cms-aside"], [class*="cms-aside"] * { color: #c4cdd6 !important; }
+  /* an empty div whose only paint is a #1b1b1b quote-mark svg background */
+  .cms-aside__quotes-icon { filter: invert(0.82) !important; }
   /* (2) blog category chips ship a pale tint with no text colour. Both `tag--` and `tag-<colour>--` are required, so ONLY the blog pills match, never a magritte/bloko tag. */
   [class*="tag--"][class*="tag-red--"] { background-color: #3a231e !important; }
   [class*="tag--"][class*="tag-red--"], [class*="tag--"][class*="tag-red--"] * { color: #ff8a7a !important; }
